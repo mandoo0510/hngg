@@ -549,6 +549,9 @@ body.rkopen .rkBg{opacity:1;pointer-events:auto}
 .nrec a{font-size:11.5px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--s2);border:1px solid var(--line);color:var(--mut);cursor:pointer;transition:all .15s}
 .nrec a:hover{color:var(--txt);border-color:color-mix(in srgb,var(--tc) 60%,transparent);background:color-mix(in srgb,var(--tc) 10%,var(--s2))}
 @media (max-width:820px){.pgrid{padding:12px}.nrec{padding:2px 14px 14px}.tgh{padding:18px 16px 0}}
+.pc .av.im,.mav.im{padding:0;overflow:hidden;background:var(--s2)}.av img,.mav img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
+.mav{flex:none;width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:var(--tc);background:color-mix(in srgb,var(--tc) 14%,var(--s2));border:2px solid color-mix(in srgb,var(--tc) 55%,transparent)}
+.avc{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}.avc .btn{padding:6px 10px;font-size:11.5px;cursor:pointer}.avc span{font-size:11px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -680,7 +683,7 @@ function chips(p,n){var h=p.h.slice(0,n),o='';h.forEach(function(x){var d=gDate(
 var TSEL='__all';
 function pCard(p,i,showT){var c=tc(p.t),init=esc(Array.from(p.n)[0]||'?');
  var rec=p.h.slice(0,12).map(function(x){var d=gDate(x.g);return '<i class="'+(x.w?'w':'l')+'" data-t="'+esc(d[0]+' '+d[1]+' · '+(x.g.r||'')+' · '+x.k+'킬'+(x.w?' · 승':''))+'"></i>'}).join('');
- return '<div class="pc'+(p.g?'':' no')+'" data-p="'+esc(p.n)+'" style="--tc:'+c+'"><div class="ph"><div class="av">'+init+'</div><div class="pn"><b>'+esc(p.n)+'</b><span>'+(showT?esc(p.t)+' · ':'')+(p.g?'승률 <em>'+p.r_wr+'위</em> · KD <em>'+p.r_kd+'위</em>':'기록 없음')+'</span></div>'+(showT?'':'<div class="rkb'+(i==0&&p.g?' t1':'')+'">#'+(i+1)+'</div>')+'</div>'+
+ return '<div class="pc'+(p.g?'':' no')+'" data-p="'+esc(p.n)+'" style="--tc:'+c+'"><div class="ph"><div class="av'+(avU(p.n)?' im':'')+'">'+avH(p.n,init)+'</div><div class="pn"><b>'+esc(p.n)+'</b><span>'+(showT?esc(p.t)+' · ':'')+(p.g?'승률 <em>'+p.r_wr+'위</em> · KD <em>'+p.r_kd+'위</em>':'기록 없음')+'</span></div>'+(showT?'':'<div class="rkb'+(i==0&&p.g?' t1':'')+'">#'+(i+1)+'</div>')+'</div>'+
   (p.g?'<div class="ps"><div class="hl"><span>평균 KD</span><b>'+f2(p.kd)+'</b></div><div><span>승률</span><b>'+pct(p.wr)+'</b></div><div><span>누적 킬</span><b>'+p.k+'</b></div><div><span>참여</span><b>'+p.g+'</b></div></div>'+(p.dg?'<div class="pdl">💥 평균 딜 <b>'+Math.round(p.ad).toLocaleString()+'</b><span>킬딜 '+p.dg+'판</span></div>':'')+'<div class="wrbar"><b style="width:'+Math.max(2,Math.round(p.wr*100))+'%"></b></div><div class="rec">'+rec+'</div><div class="pf"><span><b>'+p.g+'</b>전 '+p.w+'승 '+p.l+'패</span><span>최고 <b>'+p.best+'</b>킬</span></div>':'<div class="pe">아직 참여한 경기가 없어요</div>')+'</div>'}
 function rTier(){
  var m=M[MODE];var groups={};m.list.forEach(function(p){(groups[p.t]=groups[p.t]||[]).push(p)});
@@ -729,11 +732,15 @@ function rGames(){
 
 // ---------- modal ----------
 function openP(n){var m=M[MODE],p=m.P[n];if(!p)return;
- var h='<div class="mdh"><div><h3>'+esc(n)+'</h3>'+tchip(p.t)+' <span class="cnt">'+mLabel(MODE)+' 기록</span></div><button class="x" id="xx">×</button></div>';
+ var h='<div class="mdh"><div class="mav'+(avU(n)?' im':'')+'" style="--tc:'+tc(p.t)+'">'+avH(n,esc(Array.from(n)[0]||'?'))+'</div><div><h3>'+esc(n)+'</h3>'+tchip(p.t)+' <span class="cnt">'+mLabel(MODE)+' 기록</span>'+(ME?'<div class="avc"><label class="btn">📷 프로필 사진 '+(avU(n)?'변경':'등록')+'<input type="file" accept="image/*" id="avFile" hidden></label>'+(avU(n)?'<button class="btn" id="avDel">삭제</button>':'')+'<span id="avMsg"></span></div>':'')+'</div><button class="x" id="xx">×</button></div>';
  if(!p.g)h+='<div class="empty">아직 기록이 없어요</div>';
  else{h+='<div class="ms"><div><span>평균 KD</span><b style="color:var(--gold)">'+f2(p.kd)+'</b></div><div><span>승률</span><b>'+pct(p.wr)+'</b></div><div><span>누적 킬</span><b>'+p.k+'</b></div><div><span>참여</span><b>'+p.g+'</b></div>'+(p.dg?'<div><span>평균 딜 (킬딜 '+p.dg+'판)</span><b style="color:#ffb35c">'+Math.round(p.ad).toLocaleString()+'</b></div>':'')+'<div><span>승 / 패</span><b>'+p.w+' / '+p.l+'</b></div><div><span>최고 킬</span><b>'+p.best+'</b></div><div><span>KD 순위</span><b>'+p.r_kd+'위</b></div><div><span>승률 순위</span><b>'+p.r_wr+'위</b></div></div>'+
   '<div class="mh">'+p.h.map(function(x,i){var d=gDate(x.g);return '<div class="hw"><div class="hi" data-hi="'+i+'"><span class="r '+(x.w?'W':'L')+'">'+(x.w?'W':'L')+'</span><span>'+esc(d[0]+' '+d[1])+'</span><span class="rb '+ruleCls(x.g.r)+'">'+esc(x.g.r||'기타')+'</span><b>'+x.k+'킬</b><span class="hmore">자세히 ▾</span></div><div class="hd"></div></div>'}).join('')+'</div>'}
- $('md').innerHTML=h;$('ov').classList.add('on');$('xx').onclick=closeP;$('md').dataset.pn=n}
+ $('md').innerHTML=h;$('ov').classList.add('on');$('xx').onclick=closeP;$('md').dataset.pn=n;var fi=$('avFile');if(fi)fi.onchange=function(){if(fi.files&&fi.files[0])avUp(n,fi.files[0])};var dl=$('avDel');if(dl)dl.onclick=function(){if(confirm(n+' 프로필 사진을 지울까요?'))avSave(n,'')}}
+function avU(n){return (D&&D.av&&D.av[n])||''}
+function avH(n,fb){var u=avU(n);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':fb}
+function avUp(n,f){if(!/^image\//.test(f.type)){alert('이미지 파일을 골라 주세요');return}var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var S=320,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);avSave(n,c.toDataURL('image/jpeg',.86))};im.onerror=function(){alert('이미지를 읽지 못했어요')};im.src=rd.result};rd.readAsDataURL(f)}
+function avSave(n,d){var ms=$('avMsg');if(ms)ms.textContent='저장 중…';post('avatar',{name:n,data:d},function(r){if(r&&r.ok){[D,CURD].forEach(function(x){if(!x)return;x.av=x.av||{};if(r.url)x.av[n]=r.url;else delete x.av[n]});render();openP(n)}else{if(ms)ms.textContent='';alert((r&&r.msg)||'저장하지 못했어요')}})}
 function closeP(){$('ov').classList.remove('on')}
 
 // ---------- events ----------
