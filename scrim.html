@@ -253,6 +253,61 @@ td.hi{font-weight:800;color:#b9c8ff}
  .mst{grid-template-columns:repeat(3,1fr)}
 }
 </style>
+<style id="pastel">
+:root{--bg:#f6f2fc;--p1:rgba(255,255,255,.78);--p2:#fff;--ln:#ece7f8;--ln2:#ddd5f3;--tx:#24235a;--mu:#7d7ca8;--di:#a9a8cc;
+--gr:linear-gradient(135deg,#ff9cc6,#b07bff 55%,#7f9bff);--gr2:linear-gradient(90deg,#ff8fc0,#a97bff 55%,#6f8dff);--g1:#b07bff;--me:#ff9cc6}
+html{color-scheme:light}
+body{color:var(--tx)!important;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif}
+body:before{background:radial-gradient(40% 35% at 10% 5%,rgba(255,170,210,.45),transparent 70%),radial-gradient(38% 32% at 90% 6%,rgba(190,160,255,.45),transparent 70%),radial-gradient(45% 40% at 60% 95%,rgba(160,180,255,.35),transparent 70%)!important;filter:none!important}
+body:after{display:none!important}
+.top .in{background:rgba(255,255,255,.82)!important;border-color:#fff!important;box-shadow:0 12px 30px -18px rgba(120,80,190,.45)!important}
+.tabs button{color:var(--mu)!important}.tabs button:hover{background:#f6f1ff!important;color:var(--tx)!important}.tabs button.on{color:#fff!important}
+.srch input{background:#f6f2fd!important;color:var(--tx)!important}
+.sug{background:#fff!important;box-shadow:0 20px 40px -20px rgba(120,80,190,.45)!important}.sug button:hover{background:#f6f1ff!important}
+.kick{color:#c06bd8!important;background:#fff!important;border-color:#f1e4fb!important}
+.hero h1{color:var(--tx)}
+.stats div,.chip,.maps span{background:#fff!important;border-color:#fff!important;box-shadow:0 8px 20px -14px rgba(120,80,190,.45)}
+.chip b{color:var(--tx)!important}
+.sbox select{background:#fff!important;color:var(--tx)!important}.sbox select option{background:#fff!important;color:var(--tx)!important}
+.sbox:after{border-color:#b07bff!important}
+.pd .cd{background:rgba(255,255,255,.82)!important;border-color:#fff!important;box-shadow:0 18px 40px -24px rgba(120,80,190,.5)}
+.pd .md{background:#f6f1ff!important;color:#b07bff!important;border-color:#eadcff!important}
+.mem{background:#f4f0fd!important;color:var(--tx)!important}.mem:hover{background:var(--gr)!important;color:#fff!important}
+.pd.p1 .cd{background:var(--gr)!important;border:0!important;box-shadow:0 26px 50px -20px rgba(176,123,255,.75)!important}
+.pd.p1 .md{background:rgba(255,255,255,.25)!important;color:#fff!important;border-color:rgba(255,255,255,.45)!important}
+.pd.p1 .mem{background:rgba(255,255,255,.28)!important;color:#fff!important}
+.card{background:rgba(255,255,255,.72)!important;border-color:#fff!important;box-shadow:0 18px 40px -24px rgba(120,80,190,.45)}
+.ch .sub{background:#f6f1ff!important}
+.lb-h{color:var(--mu)!important}
+.lb-r{background:#fff!important;box-shadow:0 8px 20px -16px rgba(120,80,190,.5)}
+.lb-r:hover{border-color:#eadcff!important}
+.lb-r.t1{background:linear-gradient(90deg,#fff2f8,#f3ecff)!important;border-color:#eadcff!important}
+.rk{background:#f3effc!important;color:var(--mu)!important}
+.rk.k1,.rk.k2,.rk.k3{color:#fff!important}.rk.k1{background:var(--gr)!important}
+.rk.k2{background:linear-gradient(135deg,#8fb0ff,#7f9bff)!important}.rk.k3{background:linear-gradient(135deg,#d9a6ff,#b07bff)!important}
+.tm span em:hover,.nm:hover{color:#b07bff!important}
+.rc{background:rgba(176,123,255,calc(var(--h,0) * .2))!important}
+.rc.ck{background:var(--gr)!important}
+.pt .bar{background:#efeafb!important}
+.rd,.ld{background:#fff!important;box-shadow:0 8px 20px -16px rgba(120,80,190,.5)}
+.rd:before{background:radial-gradient(circle,rgba(255,156,198,.3),transparent 70%)!important}
+.rd .k strong{color:var(--tx)!important}.rd .k em{color:#b07bff!important}
+td{background:#fff!important;color:var(--tx)!important}
+tbody tr:hover td{background:#faf7ff!important}
+tr.me td{background:#eef3ff!important}tr.gold td{background:#fbf3ff!important}
+td.hi{color:#b07bff!important}
+.tg{background:#f3effc!important;color:var(--mu)!important}
+.tg.t2{background:#e8efff!important;color:#5a7ce0!important}.tg.t3{background:#f1e8ff!important;color:#8a5bd8!important}
+.star{color:#ff8fc0!important}
+.hc .mem{background:rgba(255,255,255,.28)!important;color:#fff!important}
+.ov{background:rgba(80,60,140,.22)!important}
+.mdl{background:#fff!important;border-color:#fff!important;box-shadow:0 30px 80px -20px rgba(100,70,170,.45)!important}
+.mh{background:linear-gradient(135deg,#fff0f7,#f1eaff)!important}
+.mh .x{background:#fff!important;color:var(--tx)!important}
+.mst div{background:#faf8ff!important;border-color:#f0ebfb!important}
+.foot{color:var(--di)!important}
+.spin{background:conic-gradient(from 0deg,transparent,#b07bff,#ff9cc6)!important}
+</style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -398,7 +453,7 @@ load();
 <script>
 (function(){var fe=null;try{fe=window.frameElement}catch(e){}if(!fe)return;
 document.documentElement.classList.add('emb');
-var st=document.createElement('style');st.textContent='html.emb{background:#070818;color-scheme:dark}html.emb body{background:transparent}html.emb body{min-height:0;position:relative}html.emb body:before{position:absolute;inset:0;filter:none;animation:none}html.emb body:after{display:none}html.emb .top{position:relative;top:0;padding:0 24px}html.emb .top .in{margin-top:14px}html.emb .brand{display:none}html.emb .top .in{padding-left:8px}html.emb .wrap{padding-bottom:30px}html.emb .hero{padding-top:44px}';
+var st=document.createElement('style');st.textContent='html.emb{background:transparent;color-scheme:light}html.emb body{background:transparent}html.emb body{min-height:0;position:relative}html.emb body:before{position:absolute;inset:0;filter:none;animation:none}html.emb body:after{display:none}html.emb .top{position:relative;top:0;padding:0 24px}html.emb .top .in{margin-top:14px}html.emb .brand{display:none}html.emb .top .in{padding-left:8px}html.emb .wrap{padding-bottom:30px}html.emb .hero{padding-top:44px}';
 document.head.appendChild(st);
 var fit=function(){var w=document.querySelector('.foot')||document.querySelector('.wrap');var h=Math.ceil(w.getBoundingClientRect().bottom+window.scrollY+30);if(Math.abs(parseInt(fe.style.height||0)-h)>2)fe.style.height=h+'px'};
 if(window.ResizeObserver)new ResizeObserver(fit).observe(document.querySelector('.wrap'));setInterval(fit,800);window.addEventListener('load',fit);fit();
