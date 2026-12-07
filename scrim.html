@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>희희낙락 스크림</title>
+<meta name="description" content="희희낙락 스크림 내전 회차별 순위와 개인 기록">
+<meta name="theme-color" content="#070818">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#070818;--p1:rgba(255,255,255,.045);--p2:rgba(255,255,255,.07);
+ --ln:rgba(160,170,255,.12);--ln2:rgba(170,160,255,.24);
+ --tx:#eef0ff;--mu:#9aa0c8;--di:#5e6390;
+ --b1:#4f8bff;--b2:#6a5cff;--v1:#a35bff;--pk:#d16bff;
+ --gr:linear-gradient(135deg,#4f8bff 0%,#6a5cff 50%,#b35bff 100%);
+ --gr2:linear-gradient(90deg,#7fb0ff,#a990ff 55%,#e0a3ff);
+ --g1:#b9a6ff;--me:#8fb4ff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;font-size:14px;line-height:1.55;letter-spacing:-.01em;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+ background:radial-gradient(40% 35% at 15% 10%,rgba(79,139,255,.35),transparent 70%),radial-gradient(38% 32% at 88% 6%,rgba(163,91,255,.32),transparent 70%),radial-gradient(45% 40% at 60% 95%,rgba(106,92,255,.22),transparent 70%);filter:blur(10px);animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(2%,3%,0) scale(1.05)}}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%);mask-image:linear-gradient(180deg,#000,transparent 60%)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.n{font-family:'Sora','Pretendard Variable',sans-serif;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px 96px}
+.gt{background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* floating nav */
+.top{position:sticky;top:14px;z-index:30;padding:0 16px}
+.top .in{max-width:1100px;margin:14px auto 0;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:16px;background:rgba(14,16,40,.6);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border:1px solid var(--ln);border-radius:999px;box-shadow:0 10px 40px rgba(5,6,25,.5)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.mark{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gr);color:#fff;font-family:'Sora';font-weight:800;font-size:11px;box-shadow:0 4px 16px rgba(106,92,255,.55)}
+.brand b{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.03em}
+.brand small{display:none}
+.tabs{display:flex;gap:2px;margin-left:auto}
+.tabs button{padding:8px 16px;font-size:13px;font-weight:600;color:var(--mu);border-radius:999px;transition:.2s}
+.tabs button:hover{color:var(--tx);background:rgba(255,255,255,.05)}
+.tabs button.on{color:#fff;background:var(--gr);box-shadow:0 6px 20px rgba(106,92,255,.45)}
+.srch{position:relative}
+.srch input{width:170px;background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:999px;color:var(--tx);padding:8px 14px 8px 34px;font:inherit;font-size:13px;outline:none;transition:.2s}
+.srch input::placeholder{color:var(--di)}
+.srch input:focus{border-color:var(--ln2);background:rgba(255,255,255,.08)}
+.srch svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:var(--mu)}
+.sug{position:absolute;top:calc(100% + 10px);right:0;left:0;background:rgba(18,20,48,.95);backdrop-filter:blur(16px);border:1px solid var(--ln2);border-radius:16px;max-height:300px;overflow:auto;display:none;z-index:40;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.sug.on{display:block}
+.sug button{display:block;width:100%;text-align:left;padding:8px 12px;font-size:13px;border-radius:10px}
+.sug button:hover{background:rgba(106,92,255,.2)}
+
+/* hero (centered) */
+.hero{padding:72px 0 40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#c9cdff;padding:6px 14px 6px 10px;border-radius:999px;background:rgba(106,92,255,.12);border:1px solid rgba(140,120,255,.3)}
+.kick i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px #8d7bff}
+.hero h1{margin:16px 0 0;font-size:60px;font-weight:800;letter-spacing:-.06em;line-height:1.05}
+.hero h1 span{background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.stats div{display:flex;align-items:baseline;gap:8px;padding:10px 18px;border-radius:999px;background:var(--p1);border:1px solid var(--ln);backdrop-filter:blur(10px)}
+.stats b{font-size:20px;line-height:1;background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{font-size:12.5px;color:var(--mu);font-weight:500;order:2}
+
+/* season bar */
+.sbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 34px}
+.sbox{position:relative;border-radius:999px;padding:1px;background:var(--gr)}
+.sbox select{appearance:none;-webkit-appearance:none;background:#0f1130;border:0;border-radius:999px;color:var(--tx);font-size:15px;font-weight:700;padding:11px 46px 11px 20px;cursor:pointer;outline:none;min-width:250px}
+.sbox select option{background:#141638;color:#eef0ff;font-weight:500}
+.sbox:after{content:"";position:absolute;right:20px;top:50%;width:7px;height:7px;border-right:2px solid #b9a6ff;border-bottom:2px solid #b9a6ff;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--mu);padding:9px 16px;border-radius:999px;background:var(--p1);border:1px solid var(--ln)}
+.chip b{color:var(--tx);font-weight:700}
+.maps{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center;width:100%}
+.maps span{font-size:12px;font-weight:600;color:var(--tx);padding:6px 13px;border-radius:999px;background:var(--p1);border:1px solid var(--ln)}
+.maps span em{font-style:normal;font-family:'Sora';font-weight:700;font-size:10.5px;margin-right:6px;background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* podium */
+.podium{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:16px;align-items:center;margin:0 0 36px}
+.pd{min-width:0;display:flex;flex-direction:column}
+.pd .cd{position:relative;padding:26px 24px;border-radius:26px;background:var(--p1);border:1px solid var(--ln);backdrop-filter:blur(14px);overflow:hidden;text-align:center;transition:transform .25s}
+.pd .cd:hover{transform:translateY(-4px)}
+.pd .md{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-family:'Sora';font-weight:800;font-size:18px;background:rgba(255,255,255,.07);border:1px solid var(--ln2);color:#c9cdff}
+.pd .tn{font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.25;word-break:keep-all}
+.pd .ms{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:12px}
+.mem{font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:#dfe2ff;cursor:pointer;transition:.2s}
+.mem:hover{background:var(--gr);color:#fff}
+.pd .sc{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.pd .sc b{font-size:42px;line-height:1;background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pd .sc span{font-size:11.5px;color:var(--mu);font-weight:600;letter-spacing:.04em}
+.pd .base{display:none}
+.pd.p1 .cd{padding:38px 28px 34px;background:var(--gr);border:0;box-shadow:0 24px 60px -12px rgba(106,92,255,.65),inset 0 1px 0 rgba(255,255,255,.3)}
+.pd.p1 .cd:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 20% 0%,rgba(255,255,255,.28),transparent 60%);pointer-events:none}
+.pd.p1 .cd:after{content:"WINNER";position:absolute;top:16px;right:18px;font-family:'Sora';font-size:10px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.75)}
+.pd.p1 .md{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4);color:#fff;width:52px;height:52px;font-size:22px}
+.pd.p1 .tn{font-size:26px;color:#fff;position:relative}
+.pd.p1 .mem{background:rgba(255,255,255,.2);color:#fff}
+.pd.p1 .mem:hover{background:#fff;color:#4b3dd6}
+.pd.p1 .sc b{font-size:64px;background:none;color:#fff;-webkit-text-fill-color:#fff}
+.pd.p1 .sc span{color:rgba(255,255,255,.8)}
+
+/* card */
+.card{position:relative;background:rgba(255,255,255,.03);border:1px solid var(--ln);border-radius:28px;margin-bottom:24px;overflow:hidden;backdrop-filter:blur(14px)}
+.ch{display:flex;align-items:center;gap:12px;padding:24px 28px 16px}
+.ch h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
+.ch h2:before{content:"";width:8px;height:22px;border-radius:4px;background:var(--gr)}
+.ch .sub{margin-left:auto;font-size:12px;color:var(--mu);font-weight:500;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.04)}
+
+/* standings: separated tiles */
+.lb-h,.lb-r{display:grid;grid-template-columns:50px minmax(190px,1.5fr) repeat(4,minmax(76px,1fr)) 50px 104px;align-items:center;gap:8px;padding:0 18px}
+.lb-h{font-size:11px;font-weight:600;color:var(--di);margin:0 12px 4px;padding-bottom:8px}
+.lb-h div{text-align:center}.lb-h div:nth-child(2){text-align:left}.lb-h div:last-child{text-align:right}
+.lb-h small{display:block;font-weight:500;color:var(--mu);font-size:11px}
+.lb-r{margin:0 12px 8px;padding-top:12px;padding-bottom:12px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid transparent;transition:.2s}
+.lb-r:last-child{margin-bottom:14px}
+.lb-r:hover{background:rgba(255,255,255,.06);border-color:var(--ln)}
+.lb-r.t1{background:linear-gradient(90deg,rgba(79,139,255,.16),rgba(163,91,255,.12));border-color:rgba(140,120,255,.35)}
+.lb-r.me{border-color:rgba(127,176,255,.6);box-shadow:0 0 0 1px rgba(127,176,255,.3) inset}
+.rk{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:'Sora';font-weight:700;font-size:13px;color:var(--mu);background:rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+.rk.k1{color:#fff;background:var(--gr);box-shadow:0 4px 14px rgba(106,92,255,.6)}
+.rk.k2{color:#fff;background:linear-gradient(135deg,#5a8cff,#6a7bff)}
+.rk.k3{color:#fff;background:linear-gradient(135deg,#8b6cff,#b07bff)}
+.tm b{display:block;font-size:15px;font-weight:700;letter-spacing:-.035em}
+.tm span{display:block;font-size:12px;color:var(--mu);margin-top:1px}
+.tm span em{font-style:normal;cursor:pointer;transition:.15s}
+.tm span em:hover{color:#b9c8ff}
+.rc{text-align:center;line-height:1.15;padding:8px 4px;border-radius:12px;background:rgba(106,92,255,calc(var(--h,0) * .28))}
+.rc b{display:block;font-size:16px}
+.rc span{font-size:10.5px;color:var(--mu);font-weight:500}
+.rc.ck{background:var(--gr);box-shadow:0 6px 18px -4px rgba(106,92,255,.7)}
+.rc.ck b,.rc.ck span{color:#fff}
+.kc{text-align:center;font-size:15px;color:var(--mu)}
+.pt{text-align:right}
+.pt b{font-size:24px;line-height:1}
+.pt .bar{height:5px;background:rgba(255,255,255,.07);margin-top:8px;border-radius:5px;overflow:hidden}
+.pt .bar i{display:block;height:100%;border-radius:5px;background:var(--gr);transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.lb-r.t1 .pt b{background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* rounds */
+.rounds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 20px 22px}
+.rd{position:relative;padding:20px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--ln);min-width:0;overflow:hidden}
+.rd:before{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(106,92,255,.35),transparent 70%)}
+.rd .wm{display:none}
+.rd .h{display:flex;align-items:center;gap:8px;position:relative}
+.rd .h b{font-family:'Sora';font-size:11px;font-weight:700;color:#fff;padding:3px 9px;border-radius:999px;background:var(--gr)}
+.rd .h span{font-size:13px;font-weight:700}
+.rd .w{position:relative;margin-top:16px;font-size:11.5px;color:var(--mu);font-weight:500}
+.rd .w strong{display:block;margin-top:3px;font-size:18px;font-weight:800;letter-spacing:-.04em;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd .k{position:relative;margin-top:14px;padding-top:14px;border-top:1px solid var(--ln);font-size:12px;color:var(--mu);display:grid;grid-template-columns:1fr auto;gap:5px 8px}
+.rd .k strong{color:#dfe2ff;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd .k em{font-style:normal;font-family:'Sora';font-weight:700;font-size:13px;color:#c3b6ff;text-align:right}
+
+/* personal */
+.leads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 20px 20px}
+.ld{position:relative;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--ln);min-width:0;overflow:hidden}
+.ld .ic{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:16px;background:var(--gr);box-shadow:0 6px 16px -4px rgba(106,92,255,.7)}
+.ld span{font-size:12px;color:var(--mu);font-weight:600}
+.ld b{display:block;margin-top:6px;font-size:16px;font-weight:700;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:30px}
+.ld em{font-style:normal;font-size:28px;line-height:1.25;background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tw{overflow-x:auto;margin:0 12px 6px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:13px;min-width:800px}
+th{font-size:11px;font-weight:600;color:var(--di);text-align:center;padding:6px 8px;white-space:nowrap}
+td{padding:11px 8px;background:rgba(255,255,255,.03);text-align:center;white-space:nowrap;color:#dfe2ff}
+td:first-child{border-radius:14px 0 0 14px}td:last-child{border-radius:0 14px 14px 0}
+th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}
+.l{text-align:left}
+tbody tr:hover td{background:rgba(255,255,255,.06)}
+tr.me td{background:rgba(79,139,255,.14)}
+tr.gold td{background:rgba(163,91,255,.1)}
+td.num{font-family:'Sora';font-weight:600;font-variant-numeric:tabular-nums}
+td.hi{font-weight:800;color:#b9c8ff}
+.nm{font-weight:700;color:var(--tx);cursor:pointer;transition:.15s}
+.nm:hover{color:#b9c8ff}
+.ign{display:block;font-size:11px;font-weight:500;color:var(--di);margin-top:1px}
+.star{color:#c3a8ff}
+.tg{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--mu)}
+.tg.t1{color:#fff;background:var(--gr)}.tg.t2{color:#cfd9ff;background:rgba(79,139,255,.25)}.tg.t3{color:#ddd0ff;background:rgba(140,100,255,.22)}
+.tsm{display:inline-flex;align-items:center;gap:8px}
+.tsm .rk{width:22px;height:22px;font-size:10.5px}
+.note{font-size:11.5px;color:var(--di);padding:10px 28px 22px}
+.empty{padding:60px 20px;text-align:center;color:var(--mu)}
+.empty b{display:block;font-size:16px;color:var(--tx);margin-bottom:4px}
+
+/* hall */
+.hall{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:0 20px 22px}
+.hc{position:relative;padding:26px;border-radius:24px;background:var(--gr);cursor:pointer;transition:.25s;overflow:hidden;box-shadow:0 18px 40px -14px rgba(106,92,255,.6)}
+.hc:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 10% 0%,rgba(255,255,255,.25),transparent 60%)}
+.hc:hover{transform:translateY(-4px)}
+.hc .no{position:absolute;right:18px;top:10px;font-family:'Sora';font-weight:800;font-size:54px;line-height:1;color:rgba(255,255,255,.18)}
+.hc .d{position:relative;font-size:12px;color:rgba(255,255,255,.8);font-weight:600}
+.hc .t{position:relative;margin:8px 0 12px;font-size:23px;font-weight:800;letter-spacing:-.045em;color:#fff}
+.hc .m{position:relative;display:flex;flex-wrap:wrap;gap:5px}
+.hc .mem{background:rgba(255,255,255,.2);color:#fff}
+.hc .p{position:relative;margin-top:16px;font-family:'Sora';font-size:12px;color:#fff;font-weight:700}
+.wm2{display:flex;flex-wrap:wrap;gap:6px;padding:0 28px 26px}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(5,6,22,.7);backdrop-filter:blur(10px);display:none;align-items:flex-start;justify-content:center;z-index:60;padding:80px 16px;overflow:auto}
+.ov.on{display:flex}
+.mdl{width:100%;max-width:620px;background:#10122e;border:1px solid var(--ln2);border-radius:28px;box-shadow:0 40px 100px rgba(0,0,0,.6);overflow:hidden;animation:pop .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}}
+.mh{display:flex;align-items:center;gap:16px;padding:28px;background:linear-gradient(135deg,rgba(79,139,255,.25),rgba(163,91,255,.2))}
+.av{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:var(--gr);flex:none;box-shadow:0 8px 24px rgba(106,92,255,.55)}
+.av.img{background-size:cover;background-position:center}
+.mh .kick{padding:3px 10px;font-size:10.5px}
+.mh h3{margin:6px 0 0;font-size:26px;font-weight:800;letter-spacing:-.05em}
+.mh .ig{font-size:12.5px;color:var(--mu);font-weight:500;margin-top:2px}
+.mh .x{margin-left:auto;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);font-size:14px;color:var(--tx)}
+.mst{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:20px 22px 8px}
+.mst div{padding:16px 8px;text-align:center;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--ln)}
+.mst b{display:block;font-size:24px;line-height:1;background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.mst span{font-size:11.5px;color:var(--mu);font-weight:500;display:block;margin-top:6px}
+.mdl table{min-width:0}
+.mdl .tw{margin:4px 14px 14px}
+
+.foot{text-align:center;color:var(--di);font-size:12px;padding:30px 0 0}
+.load{padding:110px 20px;text-align:center;color:var(--mu)}
+.spin{width:32px;height:32px;margin:0 auto 14px;border-radius:50%;background:conic-gradient(from 0deg,transparent,#6a5cff,#4f8bff);-webkit-mask:radial-gradient(circle,transparent 55%,#000 57%);mask:radial-gradient(circle,transparent 55%,#000 57%);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+
+@media (max-width:900px){
+ .hero{padding:52px 0 30px}.hero h1{font-size:44px}
+ .podium{grid-template-columns:1fr;gap:12px}
+ .pd.p1{order:-1}
+ .rounds,.leads{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lb-h{display:none}
+ .lb-r{grid-template-columns:40px 1fr auto;grid-template-areas:"rk tm pt" "rd rd rd";row-gap:10px;padding:14px}
+ .lb-r>.rkw{grid-area:rk}.lb-r>.tm{grid-area:tm;min-width:0}.lb-r>.pt{grid-area:pt}.lb-r>.kc{display:none}
+ .lb-r>.rds{grid-area:rd;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+ .rc b{font-size:15px}
+ .pt b{font-size:22px}.pt .bar{width:64px;margin-left:auto}
+}
+@media (min-width:901px){.lb-r>.rds{display:contents}}
+@media (max-width:640px){
+ .wrap{padding:0 14px 64px}
+ .top{top:8px;padding:0 10px}
+ .top .in{margin-top:8px;padding:8px 10px;gap:8px;flex-wrap:wrap;border-radius:22px}
+ .tabs{order:3;width:100%;margin:0}
+ .tabs button{flex:1;padding:8px 4px}
+ .srch{margin-left:auto}.srch input{width:130px}
+ .hero{padding:36px 0 24px;gap:20px}.hero h1{font-size:36px}
+ .stats div{padding:8px 14px}
+ .sbox{flex:1 1 100%}.sbox select{min-width:0;width:100%}
+ .ch{padding:20px 18px 12px}
+ .lb-r{margin:0 8px 8px}
+ .rounds,.leads,.hall{padding-left:12px;padding-right:12px;gap:8px}
+ .tw{margin:0 6px 6px}
+ .mst{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="brand" href="#"><div class="mark">HH</div><div><small>HEEHEE SCRIM</small><b>희희낙락 스크림</b></div></a>
+ <nav class="tabs" id="nav"><button data-v="r" class="on">회차 기록</button><button data-v="a">통산 랭킹</button><button data-v="h">명예의 전당</button></nav>
+ <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="닉네임 검색" autocomplete="off"><div class="sug" id="sug"></div></div>
+</div></header>
+
+<div class="wrap">
+ <section class="hero">
+  <div class="tt"><div class="kick"><i></i>Heehee Scrim League</div><h1>희희낙락 <span>스크림 내전</span></h1></div>
+  <div class="stats" id="kpis"></div>
+ </section>
+ <div id="main"><div class="load"><div class="spin"></div>기록을 불러오는 중…</div></div>
+ <div class="foot" id="foot"></div>
+</div>
+
+<div class="ov" id="ov"><div class="mdl" id="mdl"></div></div>
+
+<script>
+var API='https://script.google.com/macros/s/AKfycbyHfQC9_hT0G_H6OTzXVVCelz2K875S161yXT2gbxy-DNxpmWdnzkRycx8ZF8Bikkke/exec';
+var D=null,VIEW='r',SEL=null,HI='';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function blank(v){return v===''||v==null}
+function n0(v){return blank(v)||isNaN(Number(v))?0:Number(v)}
+function fx(v,d){return blank(v)||isNaN(Number(v))?'-':Number(v).toFixed(d||0)}
+function fmt(v){return blank(v)?'-':Number(v).toLocaleString()}
+function rk(r){return '<span class="rk'+(r>=1&&r<=3?' k'+r:'')+'">'+(r||'-')+'</span>'}
+function tcl(t){var m=String(t||'').match(/^(\d)/);return m?'t'+m[1]:''}
+function played(g){return g&&g.st=='완료'}
+function dfmt(d){if(!d)return '날짜 미정';var m=String(d).match(/(\d{4})-(\d{2})-(\d{2})/);if(!m)return d;var dt=new Date(+m[1],m[2]-1,+m[3]);return m[1]+'. '+(+m[2])+'. '+(+m[3])+' ('+'일월화수목금토'[dt.getDay()]+')'}
+function cnt(v,c){return '<b class="n'+(c?' '+c:'')+'" data-c="'+v+'">'+v+'</b>'}
+function countUp(){document.querySelectorAll('[data-c]').forEach(function(el){var to=Number(el.dataset.c);if(!isFinite(to)||to<=0)return;var t0=performance.now(),d=700;(function f(t){var p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)})(t0)})}
+function stagger(){document.querySelectorAll('#main .rise').forEach(function(el,i){el.style.animationDelay=(i*60)+'ms'})}
+
+function load(){
+ var cb='__sc'+Date.now(),sc=document.createElement('script'),done=false;
+ var fin=function(d){if(done)return;done=true;try{delete window[cb]}catch(e){}sc.remove();
+  if(!d||d.error){$('main').innerHTML='<div class="card"><div class="empty"><b>기록을 불러오지 못했어요</b>잠시 후 새로고침 해주세요</div></div>';return}
+  D=d;prep();render()};
+ window[cb]=fin;sc.onerror=function(){fin(null)};setTimeout(function(){fin(null)},25000);
+ sc.src=API+'?v=scrim&callback='+cb+'&_='+Date.now();document.head.appendChild(sc);
+}
+function prep(){
+ D.r=(D.r||[]).slice().sort(function(a,b){return b.n-a.n});
+ D.r.forEach(function(g){g.t=(g.t||[]).slice().sort(function(a,b){return (a.rk||99)-(b.rk||99)||a.no-b.no});var tn={};g.t.forEach(function(t){tn[t.no]=t});g.tn=tn;g.p=g.p||[];g.hasP=g.p.some(function(p){return !blank(p.tk)||p.mvp})});
+ var pr=D.r.filter(played);SEL=(pr[0]||{}).n;
+ D.names=[];var seen={};pr.forEach(function(g){g.t.forEach(function(t){t.m.forEach(function(n){if(!seen[n]){seen[n]=1;D.names.push(n)}})})});
+ D.names.sort(function(a,b){return a.localeCompare(b)});
+ $('kpis').innerHTML='<div>'+cnt(pr.length)+'<span>진행 회차</span></div><div>'+cnt(D.names.length)+'<span>참가 멤버</span></div><div>'+cnt(pr.reduce(function(s,g){return s+g.t.length},0))+'<span>출전 팀</span></div>';
+ $('foot').textContent='희희낙락 스크림 내전'+(D.at?' · '+D.at+' 기준':'');
+}
+function render(){
+ document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v==VIEW)});
+ if(!D)return;if(VIEW=='a')rAll();else if(VIEW=='h')rHall();else rRound();
+ stagger();countUp();
+}
+function memChips(m){return m.map(function(n){return '<span class="mem" data-p="'+esc(n)+'">'+esc(n)+'</span>'}).join('')}
+function rRound(){
+ var RL=D.r.filter(played);
+ if(!RL.length){$('main').innerHTML='<div class="card"><div class="empty"><b>아직 기록이 없어요</b>첫 회차 기록이 들어오면 여기에 보여요</div></div>';return}
+ var g=null;RL.forEach(function(x){if(x.n==SEL)g=x});if(!g){g=RL[0];SEL=g.n}
+ var T=g.t,mp=(g.mp&&g.mp.length?g.mp:['','','','']),memN=T.reduce(function(s,t){return s+t.m.length},0);
+ var h='<div class="sbar rise"><div class="sbox"><select id="ssel">'+RL.map(function(x){return '<option value="'+x.n+'"'+(x.n==SEL?' selected':'')+'>제 '+x.n+'회 · '+esc(dfmt(x.d))+'</option>'}).join('')+'</select></div><span class="chip"><b>'+T.length+'</b>팀 · <b>'+memN+'</b>명</span>'+(g.mp&&g.mp.length?'<div class="maps">'+g.mp.map(function(m,i){return '<span><em>'+(i+1)+'R</em>'+esc(m)+'</span>'}).join('')+'</div>':'')+'</div>';
+ var top={};T.forEach(function(t){if(t.rk>=1&&t.rk<=3&&!top[t.rk])top[t.rk]=t});
+ if(top[1]){h+='<div class="podium">'+[2,1,3].map(function(r){var t=top[r];if(!t)return '<div></div>';return '<div class="pd p'+r+' rise"><div class="cd"><div class="md">'+r+'</div><div class="tn">'+esc(t.nm)+'</div><div class="ms">'+memChips(t.m)+'</div><div class="sc">'+cnt(t.pt)+'<span>PTS · '+t.k+' KILLS</span></div></div><div class="base">'+(r==1?'1ST':r==2?'2ND':'3RD')+'</div></div>'}).join('')+'</div>'}
+ var mx=Math.max.apply(null,T.map(function(t){return t.pt}).concat([1])),rmx=1;T.forEach(function(t){t.rd.forEach(function(r){rmx=Math.max(rmx,n0(r[2]))})});
+ h+='<div class="card rise"><div class="ch"><h2>팀 순위</h2><span class="sub">순위 점수 + 킬</span></div><div class="lb-h"><div>#</div><div>팀</div>'+[0,1,2,3].map(function(i){return '<div>ROUND '+(i+1)+'<small>'+esc(mp[i]||'')+'</small></div>'}).join('')+'<div>킬</div><div>총점</div></div>';
+ T.forEach(function(t){var me=HI&&t.m.indexOf(HI)>=0;
+  h+='<div class="lb-r'+(me?' me':'')+(t.rk==1?' t1':'')+'"><div class="rkw">'+rk(t.rk)+'</div><div class="tm"><b>'+esc(t.nm)+'</b><span>'+t.m.map(function(n){return '<em data-p="'+esc(n)+'">'+esc(n)+'</em>'}).join(' · ')+'</span></div><div class="rds">'+
+  t.rd.map(function(r){if(blank(r[0]))return '<div class="rc"><b class="n">-</b><span>-</span></div>';var ck=Number(r[0])==1;return '<div class="rc'+(ck?' ck':'')+'" style="--h:'+(n0(r[2])/rmx).toFixed(2)+'"><b class="n">'+r[2]+'</b><span>'+(ck?'치킨':r[0]+'위')+' · '+n0(r[1])+'킬</span></div>'}).join('')+
+  '</div><div class="kc n">'+t.k+'</div><div class="pt"><b class="n">'+t.pt+'</b><div class="bar"><i style="width:'+Math.round(t.pt/mx*100)+'%"></i></div></div></div>'});
+ h+='</div>';
+ h+='<div class="card rise"><div class="ch"><h2>라운드 하이라이트</h2></div><div class="rounds">'+[0,1,2,3].map(function(i){
+  var w=T.filter(function(t){return Number(t.rd[i][0])==1})[0],bk=T.slice().sort(function(a,b){return n0(b.rd[i][1])-n0(a.rd[i][1])})[0],tk=T.reduce(function(s,t){return s+n0(t.rd[i][1])},0);
+  return '<div class="rd"><div class="wm">'+esc(mp[i]||'')+'</div><div class="h"><b>R'+(i+1)+'</b><span>'+esc(mp[i]||'')+'</span></div><div class="w">치킨<strong>'+esc(w?w.nm:'-')+'</strong></div><div class="k"><span>최다 킬 <strong>'+esc(bk?bk.nm:'-')+'</strong></span><em>'+(bk?n0(bk.rd[i][1]):0)+'</em><span>전체 킬</span><em>'+tk+'</em></div></div>'}).join('')+'</div></div>';
+ if(g.hasP){
+  var P=g.p.filter(function(p){return !blank(p.tk)||p.mvp});
+  var by=function(k){return P.slice().sort(function(a,b){return n0(b[k])-n0(a[k])})[0]};
+  var kk=by('tk'),dd=by('dm'),kd=by('kd'),mv=P.filter(function(p){return p.mvp});
+  h+='<div class="card rise"><div class="ch"><h2>개인 기록</h2><span class="sub">'+P.length+'명</span></div><div class="leads">'+
+   '<div class="ld"><div class="ic">⭐</div><span>MVP</span><b>'+(mv.length?mv.map(function(p){return esc(p.n)}).join(', '):'-')+'</b></div>'+
+   '<div class="ld"><div class="ic">🔫</div><span>킬왕</span><b>'+esc(kk?kk.n:'-')+'</b><em class="n">'+(kk?n0(kk.tk):0)+'</em></div>'+
+   '<div class="ld"><div class="ic">💥</div><span>딜왕</span><b>'+esc(dd?dd.n:'-')+'</b><em class="n">'+(dd?fmt(dd.dm):'-')+'</em></div>'+
+   '<div class="ld"><div class="ic">🎯</div><span>최고 KD</span><b>'+esc(kd?kd.n:'-')+'</b><em class="n">'+(kd?fx(kd.kd,2):'-')+'</em></div></div>';
+  P.sort(function(a,b){return ((g.tn[a.no]||{}).rk||99)-((g.tn[b.no]||{}).rk||99)||a.no-b.no||n0(b.tk)-n0(a.tk)});
+  h+='<div class="tw"><table><thead><tr><th class="l">닉네임</th><th>티어</th><th class="l">팀</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>킬</th><th>딜량</th><th>데스</th><th>KD</th><th>생존</th></tr></thead><tbody>';
+  P.forEach(function(p){var t=g.tn[p.no]||{};h+='<tr class="'+(HI==p.n?'me':p.mvp?'gold':'')+'"><td class="l">'+(p.mvp?'<span class="star">★ </span>':'')+'<span class="nm" data-p="'+esc(p.n)+'">'+esc(p.n)+'</span>'+(p.ig?'<span class="ign">'+esc(p.ig)+'</span>':'')+'</td><td><span class="tg '+tcl(p.ti)+'">'+esc(p.ti||'-')+'</span></td><td class="l"><span class="tsm">'+(t.rk?rk(t.rk):'')+esc(t.nm||'')+'</span></td>'+p.k.map(function(k){return '<td class="num">'+(blank(k)?'-':k)+'</td>'}).join('')+'<td class="num hi">'+fx(p.tk)+'</td><td>'+fmt(p.dm)+'</td><td class="num">'+fx(p.de)+'</td><td class="num">'+fx(p.kd,2)+'</td><td>'+(blank(p.sv)?'-':msv(p.sv))+'</td></tr>'});
+  h+='</tbody></table></div><div class="note">KD = 총 킬 ÷ 데스 · 생존은 라운드 평균(분:초)</div></div>';
+ }
+ $('main').innerHTML=h;
+}
+function msv(v){var t=Math.round(Number(v)*60);return Math.floor(t/60)+':'+('0'+(t%60)).slice(-2)}
+function rAll(){
+ var A=(D.a||[]).slice();
+ var h='<div class="card rise"><div class="ch"><h2>통산 랭킹</h2><span class="sub">우승 → TOP3 → 평균 순위</span></div>';
+ if(!A.length){$('main').innerHTML=h+'<div class="empty"><b>통산 기록이 없어요</b></div></div>';return}
+ h+='<div class="tw"><table><thead><tr><th>#</th><th class="l">닉네임</th><th>참가</th><th>우승</th><th>TOP3</th><th>평균 순위</th><th>킬</th><th>딜량</th><th>KD</th><th>MVP</th><th>생존</th></tr></thead><tbody>';
+ var prev=null,r=0;A.forEach(function(a,i){var key=[a.w,a.t3,a.ar].join('|');if(key!==prev)r=i+1;prev=key;
+  h+='<tr class="'+(HI==a.n?'me':a.w>0?'gold':'')+'"><td>'+rk(r)+'</td><td class="l"><span class="nm" data-p="'+esc(a.n)+'">'+esc(a.n)+'</span></td><td class="num">'+a.c+'</td><td class="num hi">'+(a.w||0)+'</td><td class="num">'+(a.t3||0)+'</td><td class="num">'+fx(a.ar,1)+'</td><td class="num">'+(blank(a.k)?'-':a.k)+'</td><td>'+fmt(a.dm)+'</td><td class="num">'+fx(a.kd,2)+'</td><td class="num">'+(a.mvp||0)+'</td><td>'+(blank(a.sv)?'-':msv(a.sv))+'</td></tr>'});
+ h+='</tbody></table></div><div class="note">킬 · 딜량 · KD는 개인 기록을 적은 회차만 합산해요</div></div>';
+ $('main').innerHTML=h;
+}
+function rHall(){
+ var pr=D.r.filter(played);
+ var h='<div class="card rise"><div class="ch"><h2>명예의 전당</h2><span class="sub">역대 우승 팀</span></div>';
+ if(!pr.length){$('main').innerHTML=h+'<div class="empty"><b>아직 우승 기록이 없어요</b></div></div>';return}
+ h+='<div class="hall">'+pr.map(function(g){var t=g.t[0]||{m:[]};return '<div class="hc" data-go="'+g.n+'"><div class="no">#'+g.n+'</div><div class="d">제 '+g.n+'회 · '+esc(dfmt(g.d))+'</div><div class="t">'+esc(t.nm||'-')+'</div><div class="m">'+memChips(t.m)+'</div><div class="p">'+(t.pt||0)+' PTS · '+(t.k||0)+' KILLS</div></div>'}).join('')+'</div>';
+ var W={};pr.forEach(function(g){(g.t[0]||{m:[]}).m.forEach(function(n){W[n]=(W[n]||0)+1})});
+ var wl=Object.keys(W).sort(function(a,b){return W[b]-W[a]||a.localeCompare(b)});
+ if(wl.length)h+='<div class="ch" style="padding-top:4px"><h2 style="font-size:15px">우승 멤버</h2></div><div class="wm2">'+wl.map(function(n){return '<span class="mem" data-p="'+esc(n)+'">'+esc(n)+(W[n]>1?' ×'+W[n]:'')+'</span>'}).join('')+'</div>';
+ $('main').innerHTML=h+'</div>';
+}
+function openP(n){
+ var A=null;(D.a||[]).forEach(function(a){if(a.n==n)A=a});
+ var rows=[];D.r.filter(played).forEach(function(g){g.t.forEach(function(t){if(t.m.indexOf(n)>=0){var p=null;g.p.forEach(function(x){if(x.n==n)p=x});rows.push({g:g,t:t,p:p})}})});
+ var av=(D.av||{})[n],ig='';rows.forEach(function(r){if(!ig&&r.p&&r.p.ig)ig=r.p.ig});
+ var h='<div class="mh"><div class="av'+(av?' img':'')+'" style="'+(av?'background-image:url('+esc(av)+')':'')+'">'+(av?'':esc(n.charAt(0)))+'</div><div><div class="kick">PLAYER</div><h3>'+esc(n)+'</h3>'+(ig?'<div class="ig">'+esc(ig)+'</div>':'')+'</div><button class="x" id="mx">✕</button></div>';
+ h+='<div class="mst"><div><b class="n">'+(A?A.c:rows.length)+'</b><span>참가</span></div><div><b class="n" style="color:var(--g1)">'+(A?A.w:0)+'</b><span>우승</span></div><div><b class="n">'+(A?fx(A.ar,1):'-')+'</b><span>평균 순위</span></div><div><b class="n">'+(A?fx(A.kd,2):'-')+'</b><span>KD</span></div><div><b class="n">'+(A&&!blank(A.sv)?msv(A.sv):'-')+'</b><span>평균 생존</span></div></div>';
+ if(rows.length)h+='<div class="tw"><table><thead><tr><th class="l">회차</th><th class="l">팀</th><th>순위</th><th>킬</th><th>딜량</th><th>KD</th><th>생존</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td class="l"><b>제 '+r.g.n+'회</b>'+(r.p&&r.p.mvp?' <span class="star">★</span>':'')+'</td><td class="l">'+esc(r.t.nm)+'</td><td>'+rk(r.t.rk)+'</td><td class="num">'+(r.p?fx(r.p.tk):'-')+'</td><td>'+(r.p?fmt(r.p.dm):'-')+'</td><td class="num">'+(r.p?fx(r.p.kd,2):'-')+'</td><td class="num">'+(r.p&&!blank(r.p.sv)?msv(r.p.sv):'-')+'</td></tr>'}).join('')+'</tbody></table></div>';
+ else h+='<div class="empty">스크림 참가 기록이 없어요</div>';
+ $('mdl').innerHTML=h;$('ov').classList.add('on');
+}
+document.addEventListener('click',function(e){var t;
+ if(t=e.target.closest('#nav [data-v]')){VIEW=t.dataset.v;render();window.scrollTo({top:0});return}
+ if(t=e.target.closest('[data-go]')){SEL=+t.dataset.go;VIEW='r';render();window.scrollTo({top:0});return}
+ if(t=e.target.closest('#sug [data-s]')){var n=t.dataset.s;$('q').value=n;HI=n;$('sug').classList.remove('on');render();openP(n);return}
+ if(t=e.target.closest('[data-p]')){openP(t.dataset.p);return}
+ if(e.target.id=='mx'||e.target.closest('#mx')||e.target.id=='ov'){$('ov').classList.remove('on');return}
+ if(!e.target.closest('.srch'))$('sug').classList.remove('on');
+});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')$('ov').classList.remove('on')});
+document.addEventListener('change',function(e){if(e.target.id=='ssel'){SEL=+e.target.value;render()}});
+$('q').addEventListener('input',function(){var q=this.value.trim().toLowerCase();if(!D)return;
+ if(!q){HI='';$('sug').classList.remove('on');render();return}
+ var l=D.names.filter(function(n){return n.toLowerCase().indexOf(q)>=0}).slice(0,12);
+ $('sug').innerHTML=l.length?l.map(function(n){return '<button data-s="'+esc(n)+'">'+esc(n)+'</button>'}).join(''):'<button disabled style="color:var(--di)">검색 결과가 없어요</button>';$('sug').classList.add('on');
+ var ex=D.names.filter(function(n){return n.toLowerCase()==q})[0];HI=ex||'';render();
+});
+load();
+</script>
+<script>
+(function(){var fe=null;try{fe=window.frameElement}catch(e){}if(!fe)return;
+document.documentElement.classList.add('emb');
+var st=document.createElement('style');st.textContent='html.emb,html.emb body{background:transparent}html.emb body{min-height:0;position:relative}html.emb body:before{position:absolute;inset:0;filter:none;animation:none}html.emb body:after{display:none}html.emb .top{position:relative;top:0;padding:0 24px}html.emb .top .in{margin-top:14px}html.emb .brand{display:none}html.emb .top .in{padding-left:8px}html.emb .wrap{padding-bottom:30px}html.emb .hero{padding-top:44px}';
+document.head.appendChild(st);
+var fit=function(){var w=document.querySelector('.foot')||document.querySelector('.wrap');var h=Math.ceil(w.getBoundingClientRect().bottom+window.scrollY+30);if(Math.abs(parseInt(fe.style.height||0)-h)>2)fe.style.height=h+'px'};
+if(window.ResizeObserver)new ResizeObserver(fit).observe(document.querySelector('.wrap'));setInterval(fit,800);window.addEventListener('load',fit);fit();
+window.scrollTo=function(){var r=fe.getBoundingClientRect();if(r.top<0)parent.scrollBy({top:r.top-12,behavior:'smooth'})};
+var place=function(){var ov=$('ov');if(!ov.classList.contains('on'))return;var r=fe.getBoundingClientRect(),t=Math.max(0,-r.top);ov.style.position='absolute';ov.style.inset='auto 0 auto 0';ov.style.top=t+'px';ov.style.height=(parent.innerHeight-Math.max(0,r.top))+'px';ov.style.padding='40px 16px'};
+var o=openP;openP=function(n){o(n);place()};
+document.addEventListener('keydown',function(e){if(e.key=='Escape')$('ov').classList.remove('on')});
+})();
+</script>
+</body>
+</html>
