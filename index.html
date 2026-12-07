@@ -989,7 +989,7 @@ document.addEventListener('keydown',function(e){if(!(e.target.classList&&e.targe
  else if(e.key=='Escape')acClose()});
 function rSeas(){var c=CURD||D,L=(c&&c.seasons)||[],se=$('sSel'),b=$('sSeason');$('sbox').style.display='none';if(!L.length){se.style.display='none';b.style.display='';return}var it=[{k:'',n:(c.season||'현재 시즌')}].concat(L.slice().reverse().map(function(x){return {k:String(x.i),n:x.n}}));se.innerHTML=it.map(function(x){return '<option value="'+esc(x.k)+'"'+(SEAS===x.k?' selected':'')+'>'+esc(x.n)+'</option>'}).join('');se.value=SEAS;se.style.display='';b.style.display='none'}
 function pickSeason(k){if(k===SEAS)return;SEAS=k;GLIM=25;if(k===''){D=CURD;prep();render();return}rSeas();$('board').innerHTML='<div class="card empty">시즌 기록을 불러오는 중…</div>';api('data&s='+encodeURIComponent(k),function(d){if(SEAS!==k)return;if(!d){alert('시즌 기록을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.');SEAS='';D=CURD;prep();render();return}D=d;prep();render()})}
-function rScrim(){if(!$('scF'))$('board').innerHTML='<div class="scw"><iframe id="scF" src="scrim.html?v=1" title="희희낙락 스크림 내전" loading="lazy"></iframe></div>'}
+function rScrim(){if(!$('scF'))$('board').innerHTML='<div class="scw"><iframe id="scF" src="scrim.html?v=2" title="희희낙락 스크림 내전" loading="lazy"></iframe></div>'}
 function render(){if(!D)return;rSeas();document.body.classList.toggle('vteam',VIEW=='team');document.body.classList.toggle('vscrim',VIEW=='scrim');if(VIEW=='scrim'){rSide();rScrim();return}rSide();rRank();syncRV();if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else if(VIEW=='team')rTeam();else rGames()}
 document.addEventListener('click',function(e){var t;
  if(t=e.target.closest('#sseg [data-se]')){pickSeason(t.dataset.se);return}
