@@ -686,54 +686,97 @@ body.vscrim .scrBtn{outline:3px solid #fff;box-shadow:0 0 0 6px rgba(255,156,198
  .tlh{display:none}.tr{grid-template-columns:40px 1fr 92px;grid-template-areas:"a n d" "w w w" "k k k";row-gap:8px;padding:12px 14px}.tr .tav{grid-area:a}.tr .tnm{grid-area:n}.tr .dts{grid-area:d}.tr .tg{display:none}.tr .mtw{grid-area:w}.tr .mtk{grid-area:k}
  .tr .mtw:before,.tr .mtk:before{flex:none;width:28px;font-size:11px;font-weight:700;color:var(--mut)}.tr .mtw:before{content:"승률"}.tr .mtk:before{content:"KD"}.tso button{white-space:nowrap;padding:8px 10px!important}
  .lgt{grid-template-columns:repeat(2,1fr)}.head h1{font-size:26px!important}}
+/* ===== F1 LAYOUT ===== */
+.wrap.fx{display:block!important;max-width:1280px;margin:0 auto;padding:16px 28px 40px}
+.fnav{position:sticky;top:12px;z-index:35;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px 8px 16px;border-radius:32px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #fff;box-shadow:0 14px 34px -20px rgba(80,70,180,.45);margin-bottom:28px}
+.fnav .brand{display:flex;align-items:center;gap:8px;font-size:19px!important;font-weight:900;margin:0 6px 0 0;white-space:nowrap}
+.fnav .blogo{width:30px;height:30px;border-radius:50%}
+.fnav .vtabs{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;flex-wrap:wrap}
+.fnav .sp{flex:1}
+.fnav #q{width:190px;flex:none;background:#f6f4fe;border:1px solid transparent;border-radius:999px;padding:10px 16px;color:var(--txt);font:inherit;font-size:13px;outline:none}
+.fnav #q:focus{border-color:#c9c0ff;background:#fff}
+.fnav .scrBtn{padding:10px 16px}
+.abox{display:flex;align-items:center}
+.abox .btn{padding:9px 14px!important;font-size:12.5px!important;border-radius:999px!important}
+body.isadm .abox .adm{display:flex!important;align-items:center;gap:6px;flex-wrap:wrap}
+.abox .who{display:inline-flex!important;align-items:center;gap:6px;margin:0 4px 0 0!important;font-size:12px}
+.abox .who span{color:var(--mut)}
+.abox .abtns{display:flex;gap:4px;flex-wrap:wrap}
+.abox .abtns .btn{padding:7px 11px!important;font-size:11.5px!important}
+.hidebox{display:none!important}
+.hero2{display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start;margin-bottom:24px}
+.hero2 .eb{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#8d7bff;padding:7px 14px;border-radius:999px;background:#fff;box-shadow:0 8px 20px -14px rgba(80,70,180,.45)}
+.hero2 .eb b{color:var(--txt)}
+.hero2 .eb .ssel{padding:2px 6px!important;font-size:12px!important;box-shadow:none!important;border:1px solid var(--line)!important}
+.hero2 h1{margin:16px 0 8px;font-size:54px;font-weight:900;letter-spacing:-.06em;line-height:1.05;color:var(--txt)}
+.hsub{margin:0 0 18px;color:var(--mut);font-size:15px}
+.hero2 .mnav{flex-direction:row!important;flex-wrap:wrap;gap:8px}
+.hero2 .mall,.hero2 .mch{width:auto!important;padding:9px 14px!important;border-radius:999px!important;font-size:13px!important}
+.hero2 .mall{box-shadow:0 8px 20px -14px rgba(80,70,180,.45)}
+.hero2 .mcat{position:relative;overflow:visible!important;border-radius:999px!important}
+.hero2 .mcat.act{background:#f1ecff!important}
+.hero2 .mcat .mrow{position:absolute;top:calc(100% + 8px);left:0;z-index:40;min-width:270px;background:#fff;border-radius:20px;padding:8px 12px 12px;box-shadow:0 22px 44px -16px rgba(80,70,180,.5);border:1px solid var(--line)}
+.hero2 .hkp{margin-top:20px}
+.hero2 .hr>.card{margin:0}
+body:not([data-v=home]) .hero2{grid-template-columns:1fr;margin-bottom:18px}
+body:not([data-v=home]) .hero2 h1,body:not([data-v=home]) .hsub,body:not([data-v=home]) .hero2 .hkp,body:not([data-v=home]) .hero2 .hr{display:none}
+body:not([data-v=home]) .hero2 .eb{margin-bottom:12px}
+body[data-v=scrim] .hero2,body[data-v=team] .hero2{display:none}
+body[data-v=scrim] .fnav #q{display:none}
+#tnav{display:flex!important;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+body:not([data-v=tier]) #tnav{display:none!important}
+#tnav a.tall,#tnav a.tone,#tnav .tgrp{display:inline-flex!important;align-items:center;gap:8px;padding:8px 14px;border-radius:999px!important;margin:0!important;width:auto}
+#tnav .tgl{display:inline-flex;align-items:center;gap:6px;margin:0!important}
+#tnav .tgc{display:inline-flex!important;gap:4px}
+#tnav a.tch{padding:4px 9px;border-radius:999px!important}
+.hrow3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;align-items:start}
+.tsel{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:visible!important}
+.tsel .tsh{padding:4px 4px 14px!important}
+.tboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;align-items:start}
+.tcol{border-radius:26px;padding:14px;background:rgba(255,255,255,.76);border:1px solid #fff;box-shadow:0 18px 40px -24px rgba(80,70,180,.45)}
+.tcol .tch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px}
+.tcol .tch small{font-size:12px;color:var(--mut);font-weight:700}
+.tcol .tbad{display:inline-flex;padding:6px 13px;border-radius:999px;color:#fff;font-size:13px;font-weight:900;background:var(--tc);box-shadow:0 8px 16px -8px var(--tc);cursor:pointer}
+.twr{border-radius:18px;padding:12px 14px;margin-bottom:10px;background:linear-gradient(135deg,#fff,#f6f3ff)}
+.twr small{font-size:11px;color:var(--mut);font-weight:700}.twr b{display:block;font-size:26px;font-weight:900;letter-spacing:-.04em}
+.twr .fb{height:6px;border-radius:6px;background:#efeefa;margin-top:6px;overflow:hidden}.twr .fb i{display:block;height:100%;background:var(--tc);border-radius:6px}
+.twr em{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:6px}
+.ti{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:16px;margin-bottom:6px;background:#fff;box-shadow:0 6px 16px -12px rgba(80,70,180,.45);cursor:pointer;transition:transform .15s}
+.ti:hover{transform:translateY(-1px)}
+.ti .tav{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12.5px;color:#fff;background:var(--tc);overflow:hidden}.ti .tav img{width:100%;height:100%;object-fit:cover}
+.ti .i{flex:1;min-width:0}.ti .i b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ti .i small{display:block;font-size:11px;color:var(--mut)}
+.ti .v{text-align:right;line-height:1.15}.ti .v b{display:block;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pw{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;margin-top:2px;background:#efeefa;color:var(--mut)}.pw.hot{background:var(--tc);color:#fff}
+.tno{display:flex;flex-wrap:wrap;gap:4px;padding:6px 2px 2px;font-size:11px;color:var(--mut)}.tno em{font-style:normal;width:100%;font-weight:700}.tno a{padding:3px 9px;border-radius:999px;background:#f5f3fe;cursor:pointer}
+.tcol.wide .tis{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.tcol.wide .ti{margin:0}
+@media (max-width:1100px){.hero2{grid-template-columns:1fr}.hrow3{grid-template-columns:1fr 1fr}.hrow3>.hcol{grid-column:1/-1}}
+@media (max-width:820px){.wrap.fx{padding:10px 12px 30px}.fnav{border-radius:24px;position:relative;top:0}.fnav .vtabs{order:5;width:100%}.fnav .vtabs button{flex:1;padding:8px 6px!important;font-size:12px!important}.fnav #q{flex:1;width:auto;min-width:120px}.fnav .scrBtn{width:auto!important}.hero2 h1{font-size:36px}.hrow3{grid-template-columns:1fr}.tboard{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.tboard{grid-template-columns:1fr}.fnav .scrBtn{order:6;width:100%!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
- <aside class="card side">
-  <div class="brand"><img class="blogo" src="logo.webp" alt="">희낙.GG</div>
-  <div class="sub">PUBG 킬내기 전적표</div>
-  <div class="stat st1">
-   <div class="row"><span>시즌</span><b id="sSeason">-</b><select id="sSel" class="ssel" style="display:none" onchange="pickSeason(this.value)" aria-label="시즌 선택"></select></div>
-   <div class="row"><span>등록 인원</span><b id="sMem">-</b></div>
-   <div class="row"><span>전체 경기</span><b id="sGames">-</b></div>
-   <div class="row"><span>최근 경기</span><b id="sLast" style="font-size:12px">-</b></div>
-  </div>
-  <div class="stat st2">
-   <div class="lbl">기록 구분</div>
-   <div class="mnav" id="mode"><button data-m="all" class="mall on"><span class="mi">🏆</span><span class="mn">통합 KD</span></button><div class="mcat" data-c="k"><button class="mch"><span class="mi">🎯</span><span class="mn">킬내기</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s="일반"><div class="msub">일반</div><div class="mgrid g4"><button data-m="k:연도룰">연도</button><button data-m="k:대꼴룰">대꼴</button><button data-m="k:지옥룰">지옥</button><button data-m="k:포인트룰">포인트</button></div></div><div class="mblk" data-s="수요일"><div class="msub">수요일</div><div class="mgrid g4"><button data-m="wk:연도룰">연도</button><button data-m="wk:대꼴룰">대꼴</button><button data-m="wk:지옥룰">지옥</button><button data-m="wk:포인트룰">포인트</button></div></div></div></div><div class="mcat" data-c="d"><button class="mch"><span class="mi">💥</span><span class="mn">킬딜내기</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s="일반"><div class="msub">일반</div><div class="mgrid g4"><button data-m="d:연도룰">연도</button><button data-m="d:대꼴룰">대꼴</button><button data-m="d:지옥룰">지옥</button><button data-m="d:포인트룰">포인트</button></div></div><div class="mblk" data-s="수요일"><div class="msub">수요일</div><div class="mgrid g4"><button data-m="wd:연도룰">연도</button><button data-m="wd:대꼴룰">대꼴</button><button data-m="wd:지옥룰">지옥</button><button data-m="wd:포인트룰">포인트</button></div></div></div></div><div class="mcat" data-c="kb"><button class="mch"><span class="mi">🤝</span><span class="mn">깐부 킬내기</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s=""><div class="mgrid g4"><button data-m="kb:연도룰">연도</button><button data-m="kb:대꼴룰">대꼴</button><button data-m="kb:지옥룰">지옥</button><button data-m="kb:포인트룰">포인트</button></div></div></div></div><div class="mcat" data-c="tk" data-sum="first"><button class="mch"><span class="mi">🏅</span><span class="mn">티어 킬내기</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s=""><div class="mgrid g3"><button data-m="tk">전체</button><button data-m="tkl">저티어</button><button data-m="tkh">고티어</button></div></div></div></div><div class="mcat" data-c="w"><button class="mch" data-m="w"><span class="mi">🚶</span><span class="mn">워크룰</span><span class="mc"></span><i style="visibility:hidden">›</i></button></div><div class="mcat" data-c="g" data-sum="first"><button class="mch"><span class="mi">🎱</span><span class="mn">빙고</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s=""><div class="mgrid g3"><button data-m="g">전체</button><button data-m="gk">킬내기</button><button data-m="gb">깐부</button></div></div></div></div></div>
-  </div>
-  <div class="stat st2" id="sbox" style="display:none">
-   <div class="lbl">시즌별 보기</div>
-   <div class="seg" id="sseg" style="grid-template-columns:repeat(2,1fr)"></div>
-  </div>
-  <div class="stat st4">
-   <div class="lbl">전체 순위 보기</div>
-   <div class="seg seg4" id="rview"><button data-rv="kd">KD순</button><button data-rv="wr">승률순</button><button data-rv="k">누적 킬순</button><button data-rv="g">참여순</button></div>
-  </div>
-  <div class="stat st3"><div class="lbl">티어 선택</div><div class="tnav" id="tnav"></div></div>
-  <div class="stat abox st5">
-   <div class="lbl">관리자</div>
-   <div class="noadm" style="display:block"><button class="btn wide pri" id="loginBtn" style="margin:0">관리자 로그인</button></div>
-   <div class="adm" style="flex-direction:column"><div class="who"><b id="meId">-</b><span id="meRole">관리자</span></div><div class="abtns"><button class="btn" id="goTeam">팀 드래프트</button><button class="btn" id="logoutBtn">로그아웃</button><button class="btn" id="pwBtn">비밀번호 변경</button><button class="btn" id="acctBtn">계정 관리</button></div></div>
-  </div>
-  <button class="btn wide" id="themeBtn">라이트 스타일로 보기</button>
- </aside>
-
+<div class="wrap fx">
+ <header class="fnav">
+  <div class="brand"><img class="blogo" src="logo.webp" alt=""><span>희낙<span class="gtx">.GG</span></span></div>
+  <div class="vtabs" id="vtabs"><button data-v="home" class="on">홈</button><button data-v="tier">티어별 전적</button><button data-v="rank">전체 순위</button><button data-v="games">경기 기록</button><button data-v="team" class="adm">팀 드래프트</button></div>
+  <div class="sp"></div>
+  <input id="q" placeholder="⌕  닉네임 검색" autocomplete="off">
+  <button class="scrBtn" id="scrBtn">⚔ 스크림 내전 →</button>
+  <div class="abox"><div class="noadm"><button class="btn" id="loginBtn">관리자</button></div><div class="adm"><div class="who"><b id="meId">-</b><span id="meRole">관리자</span></div><div class="abtns"><button class="btn" id="goTeam">팀 드래프트</button><button class="btn" id="logoutBtn">로그아웃</button><button class="btn" id="pwBtn">비밀번호 변경</button><button class="btn" id="acctBtn">계정 관리</button></div></div></div>
+ </header>
  <main>
-  <div class="card head">
-   <img class="hlogo" src="logo.webp" alt="희희낙락 로고">
-   <div class="htxt">
-   <div class="eyebrow">RANK BOARD</div>
-   <h1>희낙.GG<em id="modeTag">일반</em></h1>
-   <div class="han">喜喜樂樂 · 즐겁고 기쁜 모양</div>
-   <p>티어별 유저 전적과 최근 경기 결과를 한눈에 확인하세요. 닉네임을 누르면 상세 기록이 열립니다.</p>
+  <section class="hero2">
+   <div class="hl">
+    <div class="eb">🎯 <span id="modeTag">통합</span> · <b id="sSeason">-</b><select id="sSel" class="ssel" style="display:none" onchange="pickSeason(this.value)" aria-label="시즌 선택"></select></div>
+    <h1>오늘도 <span class="gtx">희희낙락</span><br>킬내기 전적</h1>
+    <p class="hsub"><span id="sMem">-</span>이 <span id="sGames">-</span>에서 함께 만든 기록 · 최근 경기 <span id="sLast">-</span></p>
+    <div class="mnav" id="mode"><button data-m="all" class="mall on"><span class="mi">🏆</span><span class="mn">통합 KD</span></button><div class="mcat" data-c="k"><button class="mch"><span class="mi">🎯</span><span class="mn">킬내기</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s="일반"><div class="msub">일반</div><div class="mgrid g4"><button data-m="k:연도룰">연도</button><button data-m="k:대꼴룰">대꼴</button><button data-m="k:지옥룰">지옥</button><button data-m="k:포인트룰">포인트</button></div></div><div class="mblk" data-s="수요일"><div class="msub">수요일</div><div class="mgrid g4"><button data-m="wk:연도룰">연도</button><button data-m="wk:대꼴룰">대꼴</button><button data-m="wk:지옥룰">지옥</button><button data-m="wk:포인트룰">포인트</button></div></div></div></div><div class="mcat" data-c="d"><button class="mch"><span class="mi">💥</span><span class="mn">킬딜내기</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s="일반"><div class="msub">일반</div><div class="mgrid g4"><button data-m="d:연도룰">연도</button><button data-m="d:대꼴룰">대꼴</button><button data-m="d:지옥룰">지옥</button><button data-m="d:포인트룰">포인트</button></div></div><div class="mblk" data-s="수요일"><div class="msub">수요일</div><div class="mgrid g4"><button data-m="wd:연도룰">연도</button><button data-m="wd:대꼴룰">대꼴</button><button data-m="wd:지옥룰">지옥</button><button data-m="wd:포인트룰">포인트</button></div></div></div></div><div class="mcat" data-c="kb"><button class="mch"><span class="mi">🤝</span><span class="mn">깐부 킬내기</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s=""><div class="mgrid g4"><button data-m="kb:연도룰">연도</button><button data-m="kb:대꼴룰">대꼴</button><button data-m="kb:지옥룰">지옥</button><button data-m="kb:포인트룰">포인트</button></div></div></div></div><div class="mcat" data-c="tk" data-sum="first"><button class="mch"><span class="mi">🏅</span><span class="mn">티어 킬내기</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s=""><div class="mgrid g3"><button data-m="tk">전체</button><button data-m="tkl">저티어</button><button data-m="tkh">고티어</button></div></div></div></div><div class="mcat" data-c="w"><button class="mch" data-m="w"><span class="mi">🚶</span><span class="mn">워크룰</span><span class="mc"></span><i style="visibility:hidden">›</i></button></div><div class="mcat" data-c="g" data-sum="first"><button class="mch"><span class="mi">🎱</span><span class="mn">빙고</span><span class="mc"></span><i>›</i></button><div class="mrow"><div class="mblk" data-s=""><div class="mgrid g3"><button data-m="g">전체</button><button data-m="gk">킬내기</button><button data-m="gb">깐부</button></div></div></div></div></div>
+    <div class="hkp" id="hkp"></div>
    </div>
-  </div>
-  <div class="card tools">
-   <input id="q" placeholder="⌕  닉네임 검색">
-   <div class="vtabs" id="vtabs"><button data-v="home" class="on">홈</button><button data-v="tier">티어별 전적</button><button data-v="rank">전체 순위</button><button data-v="games">경기 기록</button><button data-v="team" class="adm">팀 드래프트</button></div><button class="scrBtn" id="scrBtn">⚔ 스크림 내전 →</button>
-  </div>
+   <div class="hr" id="hlast"></div>
+  </section>
+  <div class="hidebox"><div id="sbox" style="display:none"><div class="seg" id="sseg"></div></div><div class="seg seg4" id="rview"><button data-rv="kd">KD순</button><button data-rv="wr">승률순</button><button data-rv="k">누적 킬순</button><button data-rv="g">참여순</button></div><button class="btn" id="themeBtn">테마</button></div>
+  <div class="tnav" id="tnav"></div>
   <div id="board"><div class="card load"><div class="spin"></div>불러오는 중…</div></div>
  </main>
 
@@ -830,12 +873,12 @@ function rTier(){
   h='<div class="tsh" style="--tc:var(--gold)"><div><h2>검색 결과</h2><div class="tsub">“'+esc(Q)+'” · '+ps.length+'명</div></div></div>';}
  else if(TSEL=='__all'){var all=m.list.filter(function(p){return p.g}),g=all.reduce(function(s,p){return s+p.g},0),k=all.reduce(function(s,p){return s+p.k},0);
   h='<div class="tsh" style="--tc:var(--gold)"><div><h2>전체 보기</h2><div class="tsub">'+m.list.length+'명 · 기록 있는 멤버 '+all.length+'명</div></div><div class="tstat">'+tSeg()+'<div><span>전체 평균 KD</span><b>'+(g?f2(k/g):'-')+'</b></div><div><span>전체 경기</span><b>'+m.games.length+'</b></div></div></div>';
-  $('board').innerHTML='<section class="card tier tsel">'+h+ts.map(function(t){var tp=groups[t].slice().sort(srt),pn=tp[0].pen;return tGh(t,tp)+tBody(tp,t)}).join('')+'</section>';return}
+  $('board').innerHTML='<section class="card tier tsel">'+h+'<div class="tboard">'+ts.map(function(t){return tCol(t,groups[t].slice().sort(srt))}).join('')+'</div>'+'</section>';return}
  else{ps=groups[TSEL].slice().sort(srt);var rp=ps.filter(function(p){return p.g}),pen=ps[0].pen;
   var g=rp.reduce(function(s,p){return s+p.g},0),w=rp.reduce(function(s,p){return s+p.w},0),k=rp.reduce(function(s,p){return s+p.k},0);
   h='<div class="tsh" style="--tc:'+tc(TSEL)+'"><div><h2>'+esc(TSEL)+(pen!==''&&pen!=null&&String(pen)!='0'?'<small>핸디 '+(Number(pen)>0?'+':'')+esc(pen)+'</small>':'')+'</h2><div class="tsub">'+ps.length+'명 · 기록 있는 멤버 '+rp.length+'명</div></div>'+
    '<div class="tstat">'+tSeg()+'<div><span>티어 평균 KD</span><b>'+(g?f2(k/g):'-')+'</b></div><div><span>티어 승률</span><b>'+(g?pct(w/g):'-')+'</b></div><div><span>총 참여</span><b>'+g+'</b></div></div></div>';}
- $('board').innerHTML='<section class="card tier tsel">'+h+(ps.length?(Q?'<div class="tl">'+TLH+ps.map(function(p,i){return pRow(p,i,true,kdMax())}).join('')+'</div>':tBody(ps,TSEL)):'<div class="empty">검색 결과가 없어요</div>')+'</section>';
+ $('board').innerHTML='<section class="card tier tsel">'+h+(ps.length?(Q?'<div class="tl">'+TLH+ps.map(function(p,i){return pRow(p,i,true,kdMax())}).join('')+'</div>':tCol(TSEL,ps,1)):'<div class="empty">검색 결과가 없어요</div>')+'</section>';
 }
 var TSORT='kd';
 function tSrt(a,b){return (b.g?1:0)-(a.g?1:0)||(TSORT=='wr'?(b.wr-a.wr)||(b.g-a.g):TSORT=='g'?(b.g-a.g)||(b.kd-a.kd):((isNaN(b.kd)?0:b.kd)-(isNaN(a.kd)?0:a.kd))||(b.wr-a.wr))||a.n.localeCompare(b.n)}
@@ -850,9 +893,12 @@ function tSeg(){return '<div class="seg tso" style="grid-template-columns:repeat
 function tBody(l,t){var mx=kdMax(),a=l.filter(function(p){return p.g}),b=l.filter(function(p){return !p.g});return (a.length?'<div class="tl">'+TLH+a.map(function(p,i){return pRow(p,i,false,mx)}).join('')+'</div>':'')+(b.length?'<div class="nrec" style="--tc:'+tc(t)+'"><em>기록 없음 '+b.length+'명</em>'+b.map(function(p){return '<a data-p="'+esc(p.n)+'">'+esc(p.n)+'</a>'}).join('')+'</div>':'')}
 function tGh(t,tp){var pn=tp[0].pen,rp=tp.filter(function(p){return p.g}),g=rp.reduce(function(s,p){return s+p.g},0),w=rp.reduce(function(s,p){return s+p.w},0);
  return '<div class="tgh" style="--tc:'+tc(t)+'"><b class="tbad">'+esc(t)+'</b>'+(pn!==''&&pn!=null&&String(pn)!='0'?'<small style="font-size:11px;color:var(--mut);font-weight:700">핸디 '+(Number(pn)>0?'+':'')+esc(pn)+'</small>':'')+'<span>'+tp.length+'명 · 참여 '+rp.length+'명</span><div class="tgs"><em>티어 승률<b>'+(g?pct(w/g):'-')+'</b></em></div></div>'}
+function tItem(p){var w=Math.round(p.wr*100),hot=p.g&&w>=40,kn=!isNaN(p.kd);return '<div class="ti" data-p="'+esc(p.n)+'"><div class="tav">'+avH(p.n,esc(Array.from(p.n)[0]||'?'))+'</div><div class="i"><b>'+esc(p.n)+'</b><small>'+p.g+'전 '+p.w+'승 · '+p.k+'킬</small></div><div class="v"><b>'+(kn?f2(p.kd):'-')+'</b><span class="pw'+(hot?' hot':'')+'">'+w+'%</span></div></div>'}
+function tCol(t,tp,wide){var c=tc(t),pn=tp[0]?tp[0].pen:'',rp=tp.filter(function(p){return p.g}),np=tp.filter(function(p){return !p.g}),g=rp.reduce(function(s,p){return s+p.g},0),w=rp.reduce(function(s,p){return s+p.w},0),wr=g?w/g:0;
+ return '<div class="tcol'+(wide?' wide':'')+'" style="--tc:'+c+'"><div class="tch"><b class="tbad" data-go="'+esc(t)+'">'+esc(t)+'</b><small>'+tp.length+'명</small></div><div class="twr"><small>티어 평균 승률</small><b>'+(g?pct(wr):'-')+'</b><div class="fb"><i style="width:'+Math.round(wr*100)+'%"></i></div><em>참여 '+rp.length+'명'+(pn!==''&&pn!=null&&String(pn)!='0'?' · 핸디 '+(Number(pn)>0?'+':'')+esc(pn):'')+'</em></div><div class="tis">'+rp.map(tItem).join('')+'</div>'+(np.length?'<div class="tno"><em>기록 없음 '+np.length+'명</em>'+np.map(function(p){return '<a data-p="'+esc(p.n)+'">'+esc(p.n)+'</a>'}).join('')+'</div>':'')+'</div>'}
 function rHome(){var m=M[MODE],gs=m.games,rec=m.rec,av=function(n){return avH(n,esc(Array.from(n)[0]||'?'))};
  var tk=gs.reduce(function(s,g){return s+g.p.reduce(function(a,x){return a+x[1]},0)},0),best=0,bp=null;rec.forEach(function(p){if(p.best>best){best=p.best;bp=p}});
- var h='<div class="hm"><div class="hkp"><div><span>'+esc(mLabel(MODE))+' 경기</span><b>'+gs.length+'</b></div><div><span>총 킬</span><b class="gtx">'+tk.toLocaleString()+'</b></div><div><span>등록 인원</span><b>'+m.list.length+'</b></div><div><span>한 경기 최다 킬</span><b>'+(best||'-')+'</b></div></div>';
+ var h='<div class="hkp2"><div><span>'+esc(mLabel(MODE))+' 경기</span><b>'+gs.length+'</b></div><div><span>총 킬</span><b class="gtx">'+tk.toLocaleString()+'</b></div><div><span>등록 인원</span><b>'+m.list.length+'</b></div><div><span>한 경기 최다 킬</span><b>'+(best||'-')+'</b></div>';
  var g0=gs[0],L='';
  if(g0){var d=gDate(g0),w=g0.p.filter(function(x){return x[2]}),gk=g0.p.reduce(function(a,x){return a+x[1]},0),ws=w.slice().sort(function(a,b){return b[1]-a[1]});
   var team=(ws.length?ws:g0.p.slice().sort(function(a,b){return b[1]-a[1]}).slice(0,4));var top=team[0];
@@ -866,7 +912,7 @@ function rHome(){var m=M[MODE],gs=m.games,rec=m.rec,av=function(n){return avH(n,
  var W='<div class="card hcd"><h3><i>%</i>승률 TOP<em data-rv="wr">전체 →</em></h3><div class="hwr">'+(wl.length?wl.map(function(p,i){return '<div data-p="'+esc(p.n)+'"><b'+(i==0?' class="gtx"':'')+'>'+Math.round(p.wr*100)+'%</b><small>'+esc(p.n)+' · '+p.g+'전 '+p.w+'승</small></div>'}).join(''):'<div class="empty">기록이 부족해요</div>')+'</div></div>';
  var cnt={},gh=0;m.list.forEach(function(p){if(p.t=='유령티어')return;cnt[p.t]=(cnt[p.t]||0)+1;gh++});var ts=order(cnt),cm=Math.max.apply(null,ts.map(function(t){return cnt[t]}).concat([1]));
  var T='<div class="card hcd htr"><h3><i>◆</i>티어 분포<em>유령티어 제외 '+gh+'명</em></h3>'+ts.map(function(t){return '<div class="t" data-go="'+esc(t)+'"><b>'+esc(t)+'</b><div class="fb"><i style="width:'+Math.round(cnt[t]/cm*100)+'%;background:'+tc(t)+'"></i></div><em>'+cnt[t]+'</em></div>'}).join('')+'</div>';
- $('board').innerHTML=h+'<div class="hrow">'+L+K+'</div><div class="hrow">'+G+'<div class="hcol">'+W+T+'</div></div></div>';
+ $('hkp').innerHTML=h.replace('<div class="hkp2">','');$('hlast').innerHTML=L;$('board').innerHTML='<div class="hrow3">'+K+G+'<div class="hcol">'+W+T+'</div></div>';
 }
 function bFg(h){var c=String(h||'').replace('#','');if(c.length!=6)return '#fff';var r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16);return (0.299*r+0.587*g+0.114*b)>150?'#111827':'#fff'}
 function bDetail(g,me){var B={};(g.b||[]).forEach(function(b){B[b.no]=b});var ts=(g.d||[]).slice().sort(function(a,b){return (a.rk-b.rk)||(a.no-b.no)});
@@ -1091,7 +1137,7 @@ document.addEventListener('keydown',function(e){if(!(e.target.classList&&e.targe
 function rSeas(){var c=CURD||D,L=(c&&c.seasons)||[],se=$('sSel'),b=$('sSeason');$('sbox').style.display='none';if(!L.length){se.style.display='none';b.style.display='';return}var it=[{k:'',n:(c.season||'현재 시즌')}].concat(L.slice().reverse().map(function(x){return {k:String(x.i),n:x.n}}));se.innerHTML=it.map(function(x){return '<option value="'+esc(x.k)+'"'+(SEAS===x.k?' selected':'')+'>'+esc(x.n)+'</option>'}).join('');se.value=SEAS;se.style.display='';b.style.display='none'}
 function pickSeason(k){if(k===SEAS)return;SEAS=k;GLIM=25;if(k===''){D=CURD;prep();render();return}rSeas();$('board').innerHTML='<div class="card empty">시즌 기록을 불러오는 중…</div>';api('data&s='+encodeURIComponent(k),function(d){if(SEAS!==k)return;if(!d){alert('시즌 기록을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.');SEAS='';D=CURD;prep();render();return}D=d;prep();render()})}
 function rScrim(){if(!$('scF'))$('board').innerHTML='<div class="scw"><iframe id="scF" src="scrim.html?v=4" title="희희낙락 스크림 내전" loading="lazy"></iframe></div>'}
-function render(){if(!D)return;rSeas();document.body.classList.toggle('vteam',VIEW=='team');document.body.classList.toggle('vscrim',VIEW=='scrim');if(VIEW=='scrim'){rSide();rScrim();return}rSide();rRank();syncRV();if(VIEW=='home')rHome();else if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else if(VIEW=='team')rTeam();else rGames()}
+function render(){if(!D)return;rSeas();document.body.classList.toggle('vteam',VIEW=='team');document.body.classList.toggle('vscrim',VIEW=='scrim');document.body.setAttribute('data-v',VIEW);if(VIEW=='scrim'){rSide();rScrim();return}rSide();rRank();syncRV();if(VIEW=='home')rHome();else if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else if(VIEW=='team')rTeam();else rGames()}
 document.addEventListener('click',function(e){var t;
  if(t=e.target.closest('#sseg [data-se]')){pickSeason(t.dataset.se);return}
  if(t=e.target.closest('#mode [data-m]')){MODE=t.dataset.m;mSync();GLIM=25;render();return}
