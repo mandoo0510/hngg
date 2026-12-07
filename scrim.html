@@ -404,7 +404,7 @@ var fit=function(){var w=document.querySelector('.foot')||document.querySelector
 if(window.ResizeObserver)new ResizeObserver(fit).observe(document.querySelector('.wrap'));setInterval(fit,800);window.addEventListener('load',fit);fit();
 window.scrollTo=function(){var r=fe.getBoundingClientRect();if(r.top<0)parent.scrollBy({top:r.top-12,behavior:'smooth'})};
 var place=function(){var ov=$('ov');if(!ov.classList.contains('on'))return;var r=fe.getBoundingClientRect(),t=Math.max(0,-r.top);ov.style.position='absolute';ov.style.inset='auto 0 auto 0';ov.style.top=t+'px';ov.style.height=(parent.innerHeight-Math.max(0,r.top))+'px';ov.style.padding='40px 16px'};
-var o=openP;openP=function(n){o(n);place()};
+parent.addEventListener('scroll',place,{passive:true});parent.addEventListener('resize',place);var o=openP;openP=function(n){o(n);place()};
 document.addEventListener('keydown',function(e){if(e.key=='Escape')$('ov').classList.remove('on')});
 })();
 </script>
