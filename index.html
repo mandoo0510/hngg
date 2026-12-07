@@ -610,6 +610,47 @@ body:before{background:radial-gradient(640px 460px at 6% 6%,rgba(91,60,255,.7),t
 .chip.W,.hi .r.W{background:linear-gradient(90deg,#8b6bff,#ff6fd8)!important;color:#fff!important}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22)!important}
 @media (max-width:820px){.card,.side{border-radius:22px!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
+
+/* ===== SCRIM ===== */
+.scw{display:flex;flex-direction:column;gap:14px}
+.sch2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 20px 6px}
+.sch2 h2{margin:0;font-size:20px}
+.sch2 .sub2{font-size:12px;color:var(--mut);width:100%}
+.scp{display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px 16px}
+.scp button{font:inherit;font-size:12.5px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--txt);cursor:pointer}
+.scp button.on{background:linear-gradient(90deg,#8b6bff,#ff6fd8);border-color:transparent;color:#fff;box-shadow:0 6px 20px rgba(255,111,216,.32)}
+.scp button small{opacity:.7;font-weight:600;margin-left:4px}
+.scmeta{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.scmeta span{font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 20px 18px}
+.pod .pd{border-radius:18px;padding:14px 16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.pod .pd.r1{background:linear-gradient(135deg,rgba(255,200,80,.28),rgba(255,111,216,.14));border-color:rgba(255,210,110,.55)}
+.pod .pd.r2{background:linear-gradient(135deg,rgba(200,210,230,.2),rgba(139,107,255,.12))}
+.pod .pd.r3{background:linear-gradient(135deg,rgba(214,140,90,.22),rgba(139,107,255,.1))}
+.pd .scmd{font-size:26px;line-height:1}
+.pd .sctn{font-size:15px;font-weight:800;margin:6px 0 4px;word-break:keep-all}
+.pd .sctm{font-size:12px;color:var(--mut);line-height:1.5}
+.pd .sctp{position:absolute;right:14px;top:12px;text-align:right}
+.pd .sctp b{font-size:22px;display:block;line-height:1}
+.pd .sctp small{font-size:11px;color:var(--mut)}
+.sctw{overflow-x:auto;padding:0 12px 16px}
+table.sct{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:760px}
+.sct th{position:sticky;top:0;font-size:11px;font-weight:700;color:var(--mut);padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.14);white-space:nowrap;text-align:center;background:rgba(18,8,43,.6)}
+.sct td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:center;white-space:nowrap}
+.sct td.l{text-align:left}
+.sct tr:hover td{background:rgba(255,255,255,.04)}
+.sct .rk{font-weight:800;font-size:14px;width:38px}
+.sct .tnm{font-weight:800}
+.sct .tms{font-size:11.5px;color:var(--mut);white-space:normal;min-width:150px}
+.sct .rd{font-size:11px;color:var(--mut)}
+.sct .rd b{display:block;font-size:13px;color:var(--txt)}
+.sct .pt{font-weight:800;font-size:14px;color:#ffc2ef}
+.sct tr.top1 td{background:rgba(255,200,80,.1)}
+.sct tr.hit td{background:rgba(139,107,255,.22)!important}
+.sct .mvp{color:#fde68a}
+.sct .tgp td{border-top:1px solid rgba(255,255,255,.16)}
+.scnote{font-size:11.5px;color:var(--mut);padding:0 20px 14px}
+@media (max-width:820px){.pod{grid-template-columns:1fr;padding:4px 12px 14px}.sch2,.scp,.scmeta,.scnote{padding-left:14px;padding-right:14px}}
 </style>
 </head>
 <body>
@@ -656,7 +697,7 @@ body:before{background:radial-gradient(640px 460px at 6% 6%,rgba(91,60,255,.7),t
   </div>
   <div class="card tools">
    <input id="q" placeholder="⌕  닉네임 검색">
-   <div class="vtabs" id="vtabs"><button data-v="tier" class="on">티어별 전적</button><button data-v="rank">전체 순위</button><button data-v="games">경기 기록</button><button data-v="team" class="adm">팀 드래프트</button></div>
+   <div class="vtabs" id="vtabs"><button data-v="tier" class="on">티어별 전적</button><button data-v="rank">전체 순위</button><button data-v="games">경기 기록</button><button data-v="scrim">🏆 스크림 내전</button><button data-v="team" class="adm">팀 드래프트</button></div>
   </div>
   <div id="board"><div class="card load"><div class="spin"></div>불러오는 중…</div></div>
  </main>
@@ -799,6 +840,40 @@ function avU(n){return (D&&D.av&&D.av[n])||''}
 function avH(n,fb){var u=avU(n);return u?'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':fb}
 function avUp(n,f){if(!/^image\//.test(f.type)){alert('이미지 파일을 골라 주세요');return}var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var S=320,c=document.createElement('canvas');c.width=c.height=S;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,S,S);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);avSave(n,c.toDataURL('image/jpeg',.86))};im.onerror=function(){alert('이미지를 읽지 못했어요')};im.src=rd.result};rd.readAsDataURL(f)}
 function avSave(n,d){var ms=$('avMsg');if(ms)ms.textContent='저장 중…';post('avatar',{name:n,data:d},function(r){if(r&&r.ok){[D,CURD].forEach(function(x){if(!x)return;x.av=x.av||{};if(r.url)x.av[n]=r.url;else delete x.av[n]});render();openP(n)}else{if(ms)ms.textContent='';alert((r&&r.msg)||'저장하지 못했어요')}})}
+
+var SCR=null,SCV='r';
+function scMed(r){return r==1?'🥇':r==2?'🥈':r==3?'🥉':(r||'-')}
+function scHit(a){if(!Q)return false;return a.some(function(x){return String(x||'').toLowerCase().indexOf(Q)>=0})}
+function scN(v,d){return (v===''||v==null||isNaN(Number(v)))?'-':Number(v).toFixed(d||0)}
+function rScrim(){
+ var S=(D&&D.sc)||null,R=(S&&S.r)||[];
+ if(!R.length){$('board').innerHTML='<section class="card tier"><div class="sch2"><h2>🏆 스크림 내전</h2></div><div class="empty">아직 스크림 기록이 없어요</div></section>';return}
+ if(SCR==null){var pl=R.filter(function(g){return g.st=='완료'});SCR=(pl[0]||R[0]).n}
+ var g=null;R.forEach(function(x){if(x.n==SCR)g=x});if(SCV=='r'&&!g){g=R[0];SCR=g.n}
+ var h='<div class="scw"><section class="card tier"><div class="sch2"><h2 style="color:var(--gold)">🏆 희희낙락 스크림 내전</h2><span class="cnt">'+R.length+'회차</span><div class="sub2">3회부터 회차별 팀 순위와 개인 기록을 모았어요 · 1·2회는 기록이 없어요</div></div><div class="scp">'+R.map(function(x){return '<button data-scr="'+x.n+'" class="'+(SCV=='r'&&x.n==SCR?'on':'')+'">제 '+x.n+'회'+(x.st=='완료'?'':'<small>준비 중</small>')+'</button>'}).join('')+'<button data-scr="all" class="'+(SCV=='a'?'on':'')+'">📊 개인 통산</button></div>';
+ if(SCV=='a'){h+=scAll(S.a||[])+'</section></div>';$('board').innerHTML=h;return}
+ var T=(g.t||[]).slice().sort(function(a,b){return (a.rk||99)-(b.rk||99)||a.no-b.no}),pl=g.st=='완료';
+ h+='<div class="scmeta"><span>📅 '+esc(g.d||'날짜 미정')+'</span><span>👥 '+T.length+'팀 · '+T.reduce(function(s,t){return s+t.m.length},0)+'명</span>'+(g.mp&&g.mp.length?'<span>🗺 '+g.mp.map(esc).join(' → ')+'</span>':'')+'</div>';
+ if(pl){var top=T.filter(function(t){return t.rk&&t.rk<=3}).slice(0,3);h+='<div class="pod">'+top.map(function(t){return '<div class="pd r'+t.rk+'"><div class="scmd">'+scMed(t.rk)+'</div><div class="sctp"><b>'+t.pt+'</b><small>점 · '+t.k+'킬</small></div><div class="sctn">'+esc(t.nm)+'</div><div class="sctm">'+t.m.map(esc).join(' · ')+'</div></div>'}).join('')+'</div>'}
+ else h+='<div class="scnote">아직 점수가 기록되지 않았어요 · 팀 구성만 먼저 보여줘요</div>';
+ var mp=(g.mp&&g.mp.length)?g.mp:['R1','R2','R3','R4'];
+ h+='<div class="sctw"><table class="sct"><thead><tr><th>순위</th><th style="text-align:left">팀</th><th style="text-align:left">팀원</th>'+[0,1,2,3].map(function(i){return '<th>'+(i+1)+'R<br><span style="font-weight:500">'+esc(mp[i]||'')+'</span></th>'}).join('')+'<th>총 킬</th><th>총점</th></tr></thead><tbody>';
+ T.forEach(function(t){h+='<tr class="'+(pl&&t.rk==1?'top1 ':'')+(scHit(t.m.concat([t.nm]))?'hit':'')+'"><td class="rk">'+(pl?scMed(t.rk):'-')+'</td><td class="l tnm">'+esc(t.nm)+'</td><td class="l tms">'+t.m.map(esc).join(' · ')+'</td>'+t.rd.map(function(r){return '<td class="rd">'+(r[0]===''||r[0]==null?'-':'<b>'+r[2]+'</b>'+r[0]+'위 · '+(r[1]||0)+'킬')+'</td>'}).join('')+'<td>'+t.k+'</td><td class="pt">'+t.pt+'</td></tr>'});
+ h+='</tbody></table></div></section>';
+ var P=(g.p||[]).filter(function(p){return p.tk!==''&&p.tk!=null||p.mvp});
+ if(P.length){var tn={};T.forEach(function(t){tn[t.no]=t});P.sort(function(a,b){return ((tn[a.no]||{}).rk||99)-((tn[b.no]||{}).rk||99)||a.no-b.no||(Number(b.tk)||0)-(Number(a.tk)||0)});
+  h+='<section class="card tier"><div class="sch2"><h2 style="color:var(--gold)">👤 개인 기록</h2><span class="cnt">'+P.length+'명</span></div><div class="sctw"><table class="sct"><thead><tr><th style="text-align:left">닉네임</th><th>티어</th><th style="text-align:left">팀</th><th>1R</th><th>2R</th><th>3R</th><th>4R</th><th>총 킬</th><th>딜량</th><th>KD</th><th>생존</th></tr></thead><tbody>';
+  var lastNo=null;P.forEach(function(p){var t=tn[p.no]||{};h+='<tr class="'+(lastNo!==null&&lastNo!==p.no?'tgp ':'')+(scHit([p.n])?'hit':'')+'"><td class="l tnm">'+(p.mvp?'<span class="mvp">⭐ </span>':'')+esc(p.n)+'</td><td>'+esc(p.ti||'-')+'</td><td class="l">'+(pl&&t.rk?scMed(t.rk)+' ':'')+esc(t.nm||'')+'</td>'+p.k.map(function(k){return '<td>'+(k===''||k==null?'-':k)+'</td>'}).join('')+'<td class="pt">'+scN(p.tk)+'</td><td>'+(p.dm===''?'-':Number(p.dm).toLocaleString())+'</td><td>'+scN(p.kd,2)+'</td><td>'+(p.sv===''?'-':p.sv+'분')+'</td></tr>';lastNo=p.no});
+  h+='</tbody></table></div><div class="scnote">⭐ MVP · KD = 총 킬 ÷ 데스</div></section>'}
+ $('board').innerHTML=h+'</div>';
+}
+function scAll(A){
+ if(!A.length)return '<div class="empty">통산 기록이 없어요</div>';
+ var l=A.filter(function(a){return !Q||a.n.toLowerCase().indexOf(Q)>=0});
+ var h='<div class="sctw"><table class="sct"><thead><tr><th>#</th><th style="text-align:left">닉네임</th><th>참가</th><th>🥇 우승</th><th>TOP3</th><th>평균 팀 순위</th><th>총 킬</th><th>총 딜량</th><th>KD</th><th>⭐ MVP</th><th>평균 생존</th></tr></thead><tbody>';
+ l.forEach(function(a,i){h+='<tr class="'+(a.w>0?'top1':'')+'"><td class="rk">'+(i+1)+'</td><td class="l tnm">'+esc(a.n)+'</td><td>'+a.c+'</td><td class="pt">'+(a.w||0)+'</td><td>'+(a.t3||0)+'</td><td>'+scN(a.ar,1)+'</td><td>'+(a.k===''?'-':a.k)+'</td><td>'+(a.dm===''?'-':Number(a.dm).toLocaleString())+'</td><td>'+scN(a.kd,2)+'</td><td>'+(a.mvp||0)+'</td><td>'+(a.sv===''?'-':a.sv+'분')+'</td></tr>'});
+ return h+'</tbody></table></div><div class="scnote">우승 → TOP3 → 평균 순위 순 · 킬·딜·KD는 개인 기록을 적은 회차만 합산해요</div>';
+}
 function closeP(){$('ov').classList.remove('on')}
 
 // ---------- events ----------
@@ -984,7 +1059,7 @@ document.addEventListener('keydown',function(e){if(!(e.target.classList&&e.targe
  else if(e.key=='Escape')acClose()});
 function rSeas(){var c=CURD||D,L=(c&&c.seasons)||[],se=$('sSel'),b=$('sSeason');$('sbox').style.display='none';if(!L.length){se.style.display='none';b.style.display='';return}var it=[{k:'',n:(c.season||'현재 시즌')}].concat(L.slice().reverse().map(function(x){return {k:String(x.i),n:x.n}}));se.innerHTML=it.map(function(x){return '<option value="'+esc(x.k)+'"'+(SEAS===x.k?' selected':'')+'>'+esc(x.n)+'</option>'}).join('');se.value=SEAS;se.style.display='';b.style.display='none'}
 function pickSeason(k){if(k===SEAS)return;SEAS=k;GLIM=25;if(k===''){D=CURD;prep();render();return}rSeas();$('board').innerHTML='<div class="card empty">시즌 기록을 불러오는 중…</div>';api('data&s='+encodeURIComponent(k),function(d){if(SEAS!==k)return;if(!d){alert('시즌 기록을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.');SEAS='';D=CURD;prep();render();return}D=d;prep();render()})}
-function render(){if(!D)return;rSeas();document.body.classList.toggle('vteam',VIEW=='team');rSide();rRank();syncRV();if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else if(VIEW=='team')rTeam();else rGames()}
+function render(){if(!D)return;rSeas();document.body.classList.toggle('vteam',VIEW=='team');rSide();rRank();syncRV();if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else if(VIEW=='team')rTeam();else if(VIEW=='scrim')rScrim();else rGames()}
 document.addEventListener('click',function(e){var t;
  if(t=e.target.closest('#sseg [data-se]')){pickSeason(t.dataset.se);return}
  if(t=e.target.closest('#mode [data-m]')){MODE=t.dataset.m;mSync();GLIM=25;render();return}
@@ -1002,6 +1077,7 @@ document.addEventListener('click',function(e){var t;
  if(t=e.target.closest('[data-aren]')){openRename(t.dataset.aren);return}
  if(t=e.target.closest('[data-apw]')){openPw(t.dataset.apw);return}
  if(t=e.target.closest('[data-adel]')){if(confirm(t.dataset.adel+' 계정을 삭제할까요?'))post('delAccount',{id:t.dataset.adel},function(r){if(!r.ok)alert(r.msg);loadAccts()});return}
+ if(t=e.target.closest('[data-scr]')){if(t.dataset.scr=='all')SCV='a';else{SCV='r';SCR=+t.dataset.scr}rScrim();return}
  if(teamClick(e))return;
  if(t=e.target.closest('[data-rule]')){RULE=t.dataset.rule;GLIM=25;rGames();return}
  if(t=e.target.closest('[data-go]')){e.preventDefault();TSEL=t.dataset.go;Q='';if($('q'))$('q').value='';if(VIEW!='tier'){VIEW='tier';sel('#vtabs button',document.querySelector('#vtabs [data-v=tier]'))}render();window.scrollTo({top:0,behavior:'smooth'});return}
@@ -1016,7 +1092,7 @@ document.addEventListener('keydown',function(e){if(e.key=='Escape'){if($('ov')&&
 function rkSet(o){document.body.classList.toggle('rkopen',!!o);try{localStorage.setItem('hngg_rk',o?'1':'0')}catch(e){}}
 $('rkTab').onclick=function(){rkSet(!document.body.classList.contains('rkopen'))};$('rkX').onclick=function(){rkSet(0)};$('rkBg').onclick=function(){rkSet(0)};
 try{if(localStorage.getItem('hngg_rk')==='1')document.body.classList.add('rkopen')}catch(e){}
-$('q').addEventListener('input',function(){Q=this.value.trim().toLowerCase();if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else rGames()});
+$('q').addEventListener('input',function(){Q=this.value.trim().toLowerCase();if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else if(VIEW=='scrim')rScrim();else rGames()});
 document.addEventListener('change',function(e){if(e.target.id=='rmin'){RMIN=+e.target.value;rFull()}if(e.target.id=='tN'){var nv=Math.max(1,Math.min(30,+e.target.value||1));if(nv!==TB.n||nv!==TB.teams.length){TB.n=nv;setTimeout(rTeam,0)}}});
 document.addEventListener('input',function(e){if(e.target.id=='tq'){TB.tq=e.target.value.trim().toLowerCase();var pos=e.target.selectionStart;rTeam();var q=$('tq');q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}});
 document.addEventListener('keydown',function(e){if(e.target.id=='tAdd'&&e.key=='Enter'){$('tAddBtn').click()}});
