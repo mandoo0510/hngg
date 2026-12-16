@@ -154,7 +154,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .rd .k em{font-style:normal;font-family:'Sora';font-weight:700;font-size:13px;color:#c3b6ff;text-align:right}
 
 /* personal */
-.leads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 20px 20px}
+.leads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 20px 20px}
 .ld{position:relative;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--ln);min-width:0;overflow:hidden}
 .ld .ic{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:16px;background:var(--gr);box-shadow:0 6px 16px -4px rgba(106,92,255,.7)}
 .ld span{font-size:12px;color:var(--mu);font-weight:600}
@@ -209,7 +209,7 @@ td.hi{font-weight:800;color:#b9c8ff}
 .mh h3{margin:6px 0 0;font-size:26px;font-weight:800;letter-spacing:-.05em}
 .mh .ig{font-size:12.5px;color:var(--mu);font-weight:500;margin-top:2px}
 .mh .x{margin-left:auto;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);font-size:14px;color:var(--tx)}
-.mst{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:20px 22px 8px}
+.mst{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px 22px 8px}
 .mst div{padding:16px 8px;text-align:center;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--ln)}
 .mst b{display:block;font-size:24px;line-height:1;background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 .mst span{font-size:11.5px;color:var(--mu);font-weight:500;display:block;margin-top:6px}
@@ -358,6 +358,8 @@ function prep(){
  var pr=D.r.filter(played);SEL=(pr[0]||{}).n;
  D.names=[];var seen={};pr.forEach(function(g){g.t.forEach(function(t){t.m.forEach(function(n){if(!seen[n]){seen[n]=1;D.names.push(n)}})})});
  D.names.sort(function(a,b){return a.localeCompare(b)});
+ var KD={};pr.forEach(function(g){g.p.forEach(function(p){if(blank(p.tk))return;var pc=!blank(p.pc)?n0(p.pc):(n0(p.kd)>0?Math.round(n0(p.tk)/n0(p.kd)):p.k.filter(function(x){return !blank(x)}).length);var o=KD[p.n]=KD[p.n]||{k:0,pc:0};o.k+=n0(p.tk);o.pc+=pc})});
+ (D.a||[]).forEach(function(a){var o=KD[a.n];if(o)a.kd=o.pc?Math.round(o.k/o.pc*100)/100:0});
  $('kpis').innerHTML='<div>'+cnt(pr.length)+'<span>진행 회차</span></div><div>'+cnt(D.names.length)+'<span>참가 멤버</span></div><div>'+cnt(pr.reduce(function(s,g){return s+g.t.length},0))+'<span>출전 팀</span></div>';
  $('foot').textContent='희희낙락 수자스 내전'+(D.at?' · '+D.at+' 기준':'');
 }
@@ -392,12 +394,12 @@ function rRound(){
   h+='<div class="card rise"><div class="ch"><h2>개인 기록</h2><span class="sub">'+P.length+'명</span></div><div class="leads">'+
    '<div class="ld"><div class="ic">⭐</div><span>MVP</span><b>'+(mv.length?mv.map(function(p){return esc(p.n)}).join(', '):'-')+'</b></div>'+
    '<div class="ld"><div class="ic">🔫</div><span>KILL MVP</span><b>'+esc(kk?kk.n:'-')+'</b><em class="n">'+(kk?n0(kk.tk):0)+'</em></div>'+
-   '<div class="ld"><div class="ic">💥</div><span>DAMAGE MVP</span><b>'+esc(dd?dd.n:'-')+'</b><em class="n">'+(dd?fmt(dd.dm):'-')+'</em></div>'+
+   
    '<div class="ld"><div class="ic">🎯</div><span>최고 KD</span><b>'+esc(kd?kd.n:'-')+'</b><em class="n">'+(kd?fx(kd.kd,2):'-')+'</em></div></div>';
   P.sort(function(a,b){return ((g.tn[a.no]||{}).rk||99)-((g.tn[b.no]||{}).rk||99)||a.no-b.no||n0(b.tk)-n0(a.tk)});
-  h+='<div class="tw"><table><thead><tr><th class="l">닉네임</th><th>티어</th><th class="l">팀</th>'+RA.map(function(i){return '<th>R'+(i+1)+'</th>'}).join('')+'<th>킬</th><th>딜량</th><th>데스</th><th>KD</th><th>생존</th></tr></thead><tbody>';
-  P.forEach(function(p){var t=g.tn[p.no]||{};h+='<tr class="'+(HI==p.n?'me':p.mvp?'gold':'')+'"><td class="l">'+(p.mvp?'<span class="star">★ </span>':'')+'<span class="nm" data-p="'+esc(p.n)+'">'+esc(p.n)+'</span>'+(p.ig?'<span class="ign">'+esc(p.ig)+'</span>':'')+'</td><td><span class="tg '+tcl(p.ti)+'">'+esc(p.ti||'-')+'</span></td><td class="l"><span class="tsm">'+(t.rk?rk(t.rk):'')+esc(t.nm||'')+'</span></td>'+p.k.map(function(k){return '<td class="num">'+(blank(k)?'-':k)+'</td>'}).join('')+'<td class="num hi">'+fx(p.tk)+'</td><td>'+fmt(p.dm)+'</td><td class="num">'+fx(p.de)+'</td><td class="num">'+fx(p.kd,2)+'</td><td>'+(blank(p.sv)?'-':msv(p.sv))+'</td></tr>'});
-  h+='</tbody></table></div><div class="note">KD = 총 킬 ÷ 데스 · 생존은 라운드 평균(분:초)</div></div>';
+  h+='<div class="tw"><table><thead><tr><th class="l">닉네임</th><th>티어</th><th class="l">팀</th>'+RA.map(function(i){return '<th>R'+(i+1)+'</th>'}).join('')+'<th>킬</th><th>데스</th><th>KD</th></tr></thead><tbody>';
+  P.forEach(function(p){var t=g.tn[p.no]||{};h+='<tr class="'+(HI==p.n?'me':p.mvp?'gold':'')+'"><td class="l">'+(p.mvp?'<span class="star">★ </span>':'')+'<span class="nm" data-p="'+esc(p.n)+'">'+esc(p.n)+'</span>'+(p.ig?'<span class="ign">'+esc(p.ig)+'</span>':'')+'</td><td><span class="tg '+tcl(p.ti)+'">'+esc(p.ti||'-')+'</span></td><td class="l"><span class="tsm">'+(t.rk?rk(t.rk):'')+esc(t.nm||'')+'</span></td>'+p.k.map(function(k){return '<td class="num">'+(blank(k)?'-':k)+'</td>'}).join('')+'<td class="num hi">'+fx(p.tk)+'</td><td class="num">'+fx(p.de)+'</td><td class="num">'+fx(p.kd,2)+'</td></tr>'});
+  h+='</tbody></table></div><div class="note">KD = 총 킬 ÷ 참여 라운드 수 · 데스 = 1등 팀이 아닌 라운드 수</div></div>';
  }
  $('main').innerHTML=h;
 }
@@ -406,10 +408,10 @@ function rAll(){
  var A=(D.a||[]).slice();
  var h='<div class="card rise"><div class="ch"><h2>통산 랭킹</h2><span class="sub">우승 → TOP3 → 평균 순위</span></div>';
  if(!A.length){$('main').innerHTML=h+'<div class="empty"><b>통산 기록이 없어요</b></div></div>';return}
- h+='<div class="tw"><table><thead><tr><th>#</th><th class="l">닉네임</th><th>참가</th><th>우승</th><th>TOP3</th><th>평균 순위</th><th>킬</th><th>딜량</th><th>KD</th><th>MVP</th><th>생존</th></tr></thead><tbody>';
+ h+='<div class="tw"><table><thead><tr><th>#</th><th class="l">닉네임</th><th>참가</th><th>우승</th><th>TOP3</th><th>평균 순위</th><th>킬</th><th>KD</th><th>MVP</th></tr></thead><tbody>';
  var prev=null,r=0;A.forEach(function(a,i){var key=[a.w,a.t3,a.ar].join('|');if(key!==prev)r=i+1;prev=key;
-  h+='<tr class="'+(HI==a.n?'me':a.w>0?'gold':'')+'"><td>'+rk(r)+'</td><td class="l"><span class="nm" data-p="'+esc(a.n)+'">'+esc(a.n)+'</span></td><td class="num">'+a.c+'</td><td class="num hi">'+(a.w||0)+'</td><td class="num">'+(a.t3||0)+'</td><td class="num">'+fx(a.ar,1)+'</td><td class="num">'+(blank(a.k)?'-':a.k)+'</td><td>'+fmt(a.dm)+'</td><td class="num">'+fx(a.kd,2)+'</td><td class="num">'+(a.mvp||0)+'</td><td>'+(blank(a.sv)?'-':msv(a.sv))+'</td></tr>'});
- h+='</tbody></table></div><div class="note">킬 · 딜량 · KD는 개인 기록을 적은 회차만 합산해요</div></div>';
+  h+='<tr class="'+(HI==a.n?'me':a.w>0?'gold':'')+'"><td>'+rk(r)+'</td><td class="l"><span class="nm" data-p="'+esc(a.n)+'">'+esc(a.n)+'</span></td><td class="num">'+a.c+'</td><td class="num hi">'+(a.w||0)+'</td><td class="num">'+(a.t3||0)+'</td><td class="num">'+fx(a.ar,1)+'</td><td class="num">'+(blank(a.k)?'-':a.k)+'</td><td class="num">'+fx(a.kd,2)+'</td><td class="num">'+(a.mvp||0)+'</td></tr>'});
+ h+='</tbody></table></div><div class="note">킬 · KD는 개인 기록을 적은 회차만 합산해요 · KD = 총 킬 ÷ 참여 라운드 수</div></div>';
  $('main').innerHTML=h;
 }
 function rHall(){
@@ -427,8 +429,8 @@ function openP(n){
  var rows=[];D.r.filter(played).forEach(function(g){g.t.forEach(function(t){if(t.m.indexOf(n)>=0){var p=null;g.p.forEach(function(x){if(x.n==n)p=x});rows.push({g:g,t:t,p:p})}})});
  var av=(D.av||{})[n],ig='';rows.forEach(function(r){if(!ig&&r.p&&r.p.ig)ig=r.p.ig});
  var h='<div class="mh"><div class="av'+(av?' img':'')+'" style="'+(av?'background-image:url('+esc(av)+')':'')+'">'+(av?'':esc(n.charAt(0)))+'</div><div><div class="kick">PLAYER</div><h3>'+esc(n)+'</h3>'+(ig?'<div class="ig">'+esc(ig)+'</div>':'')+'</div><button class="x" id="mx">✕</button></div>';
- h+='<div class="mst"><div><b class="n">'+(A?A.c:rows.length)+'</b><span>참가</span></div><div><b class="n" style="color:var(--g1)">'+(A?A.w:0)+'</b><span>우승</span></div><div><b class="n">'+(A?fx(A.ar,1):'-')+'</b><span>평균 순위</span></div><div><b class="n">'+(A?fx(A.kd,2):'-')+'</b><span>KD</span></div><div><b class="n">'+(A&&!blank(A.sv)?msv(A.sv):'-')+'</b><span>평균 생존</span></div></div>';
- if(rows.length)h+='<div class="tw"><table><thead><tr><th class="l">회차</th><th class="l">팀</th><th>순위</th><th>킬</th><th>딜량</th><th>KD</th><th>생존</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td class="l"><b>제 '+r.g.n+'회</b>'+(r.p&&r.p.mvp?' <span class="star">★</span>':'')+'</td><td class="l">'+esc(r.t.nm)+'</td><td>'+rk(r.t.rk)+'</td><td class="num">'+(r.p?fx(r.p.tk):'-')+'</td><td>'+(r.p?fmt(r.p.dm):'-')+'</td><td class="num">'+(r.p?fx(r.p.kd,2):'-')+'</td><td class="num">'+(r.p&&!blank(r.p.sv)?msv(r.p.sv):'-')+'</td></tr>'}).join('')+'</tbody></table></div>';
+ h+='<div class="mst"><div><b class="n">'+(A?A.c:rows.length)+'</b><span>참가</span></div><div><b class="n" style="color:var(--g1)">'+(A?A.w:0)+'</b><span>우승</span></div><div><b class="n">'+(A?fx(A.ar,1):'-')+'</b><span>평균 순위</span></div><div><b class="n">'+(A?fx(A.kd,2):'-')+'</b><span>KD</span></div></div>';
+ if(rows.length)h+='<div class="tw"><table><thead><tr><th class="l">회차</th><th class="l">팀</th><th>순위</th><th>킬</th><th>KD</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td class="l"><b>제 '+r.g.n+'회</b>'+(r.p&&r.p.mvp?' <span class="star">★</span>':'')+'</td><td class="l">'+esc(r.t.nm)+'</td><td>'+rk(r.t.rk)+'</td><td class="num">'+(r.p?fx(r.p.tk):'-')+'</td><td class="num">'+(r.p?fx(r.p.kd,2):'-')+'</td></tr>'}).join('')+'</tbody></table></div>';
  else h+='<div class="empty">수자스 참가 기록이 없어요</div>';
  $('mdl').innerHTML=h;$('ov').classList.add('on');
 }
