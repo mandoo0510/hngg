@@ -752,6 +752,14 @@ body:not([data-v=tier]) #tnav{display:none!important}
 @media (max-width:1100px){.hero2{grid-template-columns:1fr}.hrow3{grid-template-columns:1fr 1fr}.hrow3>.hcol{grid-column:1/-1}}
 @media (max-width:820px){.wrap.fx{padding:10px 12px 30px}.fnav{border-radius:24px;position:relative;top:0}.fnav .vtabs{order:5;width:100%}.fnav .vtabs button{flex:1;padding:8px 6px!important;font-size:12px!important}.fnav #q{flex:1;width:auto;min-width:120px}.fnav .scrBtn{width:auto!important}.hero2 h1{font-size:36px}.hrow3{grid-template-columns:1fr}.tboard{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.tboard{grid-template-columns:1fr}.fnav .scrBtn{order:6;width:100%!important}}
+
+/* SZ TAB */
+.szBtn{margin-left:8px;background:linear-gradient(135deg,#ff8a5b,#ff5fa2)!important;box-shadow:0 12px 24px -10px rgba(255,110,120,.7)!important}
+body.vsz #scrBtn{outline:none!important;box-shadow:0 12px 24px -10px rgba(200,110,220,.75)!important}
+body.vscrim:not(.vsz) .szBtn{outline:none!important}
+body.vsz .szBtn{outline:3px solid #fff!important;box-shadow:0 0 0 6px rgba(255,140,120,.35),0 12px 24px -10px rgba(255,110,120,.7)!important}
+#szF{display:block;width:100%;height:900px;border:0;background:transparent!important}
+@media (max-width:820px){.szBtn{margin-left:0}}
 </style>
 </head>
 <body>
@@ -761,7 +769,7 @@ body:not([data-v=tier]) #tnav{display:none!important}
   <div class="vtabs" id="vtabs"><button data-v="home" class="on">홈</button><button data-v="tier">티어별 전적</button><button data-v="rank">전체 순위</button><button data-v="games">경기 기록</button><button data-v="team" class="adm">팀 드래프트</button></div>
   <div class="sp"></div>
   <input id="q" placeholder="⌕  닉네임 검색" autocomplete="off">
-  <button class="scrBtn" id="scrBtn">⚔ 스크림 내전 →</button>
+  <button class="scrBtn" id="scrBtn">⚔ 스크림 내전 →</button><button class="scrBtn szBtn" id="szBtn">🔥 수자스 →</button>
   <div class="abox"><div class="noadm"><button class="btn" id="loginBtn">관리자</button></div><div class="adm"><div class="who"><b id="meId">-</b><span id="meRole">관리자</span></div><div class="abtns"><button class="btn" id="goTeam">팀 드래프트</button><button class="btn" id="logoutBtn">로그아웃</button><button class="btn" id="pwBtn">비밀번호 변경</button><button class="btn" id="acctBtn">계정 관리</button></div></div></div>
  </header>
  <main>
@@ -1137,11 +1145,13 @@ document.addEventListener('keydown',function(e){if(!(e.target.classList&&e.targe
 function rSeas(){var c=CURD||D,L=(c&&c.seasons)||[],se=$('sSel'),b=$('sSeason');$('sbox').style.display='none';if(!L.length){se.style.display='none';b.style.display='';return}var it=[{k:'',n:(c.season||'현재 시즌')}].concat(L.slice().reverse().map(function(x){return {k:String(x.i),n:x.n}}));se.innerHTML=it.map(function(x){return '<option value="'+esc(x.k)+'"'+(SEAS===x.k?' selected':'')+'>'+esc(x.n)+'</option>'}).join('');se.value=SEAS;se.style.display='';b.style.display='none'}
 function pickSeason(k){if(k===SEAS)return;SEAS=k;GLIM=25;if(k===''){D=CURD;prep();render();return}rSeas();$('board').innerHTML='<div class="card empty">시즌 기록을 불러오는 중…</div>';api('data&s='+encodeURIComponent(k),function(d){if(SEAS!==k)return;if(!d){alert('시즌 기록을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.');SEAS='';D=CURD;prep();render();return}D=d;prep();render()})}
 function rScrim(){if(!$('scF'))$('board').innerHTML='<div class="scw"><iframe id="scF" src="scrim.html?v=4" title="희희낙락 스크림 내전" loading="lazy"></iframe></div>'}
-function render(){if(!D)return;rSeas();document.body.classList.toggle('vteam',VIEW=='team');document.body.classList.toggle('vscrim',VIEW=='scrim');document.body.setAttribute('data-v',VIEW);if(VIEW=='scrim'){rSide();rScrim();return}rSide();rRank();syncRV();if(VIEW=='home')rHome();else if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else if(VIEW=='team')rTeam();else rGames()}
+function rSz(){if(!$('szF'))$('board').innerHTML='<div class="scw"><iframe id="szF" src="sz.html?v=1" title="희희낙락 수자스 내전" loading="lazy"></iframe></div>'}
+function render(){if(!D)return;rSeas();document.body.classList.toggle('vteam',VIEW=='team');document.body.classList.toggle('vscrim',VIEW=='scrim'||VIEW=='sz');document.body.classList.toggle('vsz',VIEW=='sz');document.body.setAttribute('data-v',VIEW=='sz'?'scrim':VIEW);if(VIEW=='scrim'){rSide();rScrim();return}if(VIEW=='sz'){rSide();rSz();return}rSide();rRank();syncRV();if(VIEW=='home')rHome();else if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else if(VIEW=='team')rTeam();else rGames()}
 document.addEventListener('click',function(e){var t;
  if(t=e.target.closest('#sseg [data-se]')){pickSeason(t.dataset.se);return}
  if(t=e.target.closest('#mode [data-m]')){MODE=t.dataset.m;mSync();GLIM=25;render();return}
  if(t=e.target.closest('#mode .mch')){var c=t.parentNode,op=!c.classList.contains('open');document.querySelectorAll('#mode .mcat').forEach(function(x){x.classList.remove('open')});if(op)c.classList.add('open');return}
+ if(e.target.closest('#szBtn')){VIEW='sz';sel('#vtabs button',null);render();window.scrollTo({top:0,behavior:'smooth'});return}
  if(e.target.closest('#scrBtn')){VIEW='scrim';sel('#vtabs button',null);render();window.scrollTo({top:0,behavior:'smooth'});return}
  if(t=e.target.closest('[data-ts]')){TSORT=t.dataset.ts;rTier();return}
  if(t=e.target.closest('[data-gov]')){VIEW='games';sel('#vtabs button',document.querySelector('#vtabs [data-v=games]'));render();window.scrollTo({top:0,behavior:'smooth'});return}
@@ -1172,7 +1182,7 @@ document.addEventListener('keydown',function(e){if(e.key=='Escape'){if($('ov')&&
 function rkSet(o){document.body.classList.toggle('rkopen',!!o);try{localStorage.setItem('hngg_rk',o?'1':'0')}catch(e){}}
 $('rkTab').onclick=function(){rkSet(!document.body.classList.contains('rkopen'))};$('rkX').onclick=function(){rkSet(0)};$('rkBg').onclick=function(){rkSet(0)};
 try{if(localStorage.getItem('hngg_rk')==='1')document.body.classList.add('rkopen')}catch(e){}
-$('q').addEventListener('input',function(){Q=this.value.trim().toLowerCase();if(VIEW=='scrim')return;if(VIEW=='home'){VIEW='tier';sel('#vtabs button',document.querySelector('#vtabs [data-v=tier]'));render();return}if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else rGames()});
+$('q').addEventListener('input',function(){Q=this.value.trim().toLowerCase();if(VIEW=='scrim'||VIEW=='sz')return;if(VIEW=='home'){VIEW='tier';sel('#vtabs button',document.querySelector('#vtabs [data-v=tier]'));render();return}if(VIEW=='tier')rTier();else if(VIEW=='rank')rFull();else rGames()});
 document.addEventListener('change',function(e){if(e.target.id=='rmin'){RMIN=+e.target.value;rFull()}if(e.target.id=='tN'){var nv=Math.max(1,Math.min(30,+e.target.value||1));if(nv!==TB.n||nv!==TB.teams.length){TB.n=nv;setTimeout(rTeam,0)}}});
 document.addEventListener('input',function(e){if(e.target.id=='tq'){TB.tq=e.target.value.trim().toLowerCase();var pos=e.target.selectionStart;rTeam();var q=$('tq');q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}});
 document.addEventListener('keydown',function(e){if(e.target.id=='tAdd'&&e.key=='Enter'){$('tAddBtn').click()}});
