@@ -307,12 +307,22 @@ td.hi{color:#b07bff!important}
 .mst div{background:#faf8ff!important;border-color:#f0ebfb!important}
 .foot{color:var(--di)!important}
 .spin{background:conic-gradient(from 0deg,transparent,#b07bff,#ff9cc6)!important}
+.tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:0 20px 22px}
+@media(max-width:1000px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tcol{border-radius:16px;overflow:hidden;background:#fff;border:1px solid #f0ebfb;box-shadow:0 8px 24px -14px rgba(120,80,200,.35)}
+.tcol .th{padding:12px 10px;text-align:center}.tcol .th b{display:block;font-size:16px;font-weight:800}.tcol .th span{font-size:12px;opacity:.75}
+.tcol .tl{padding:6px 0;max-height:none}.tcol .tm2{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;font-size:13.5px;font-weight:700;color:var(--tx);cursor:pointer;transition:.15s}
+.tcol .tm2:hover{background:rgba(176,123,255,.08)}.tcol .tm2 em{font-style:normal;font-size:12px;color:#be123c;font-weight:700}.tcol .tm2 em.na{color:#b8b3c9;font-weight:500}.tcol .tm2.me{background:#fff4c2}
+.tc0 .th{background:#fbcfe8;color:#9d174d}.tc0 .tl{background:#fdf2f8}.tc1 .th{background:#fed7aa;color:#9a3412}.tc1 .tl{background:#fff7ed}.tc2 .th{background:#bbf7d0;color:#166534}.tc2 .tl{background:#f0fdf4}
+.tc3 .th{background:#bfdbfe;color:#1e40af}.tc3 .tl{background:#eff6ff}.tc4 .th{background:#ddd6fe;color:#5b21b6}.tc4 .tl{background:#f5f3ff}.tc5 .th{background:#e5e7eb;color:#374151}.tc5 .tl{background:#f9fafb}
+.tcol .emp{padding:14px;text-align:center;color:#b8b3c9;font-size:12px}
+.tbadge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;vertical-align:middle;background:#ede9fe;color:#5b21b6}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
  <a class="brand" href="#"><div class="mark">HH</div><div><small>HEEHEE SUZAS</small><b>희희낙락 수자스</b></div></a>
- <nav class="tabs" id="nav"><button data-v="r" class="on">회차 기록</button><button data-v="a">통산 랭킹</button><button data-v="h">명예의 전당</button></nav>
+ <nav class="tabs" id="nav"><button data-v="r" class="on">회차 기록</button><button data-v="a">통산 랭킹</button><button data-v="h">명예의 전당</button><button data-v="t">티어표</button></nav>
  <div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="닉네임 검색" autocomplete="off"><div class="sug" id="sug"></div></div>
 </div></header>
 
@@ -357,6 +367,7 @@ function prep(){
  D.r.forEach(function(g){g.t=(g.t||[]).slice().sort(function(a,b){return (a.rk||99)-(b.rk||99)||a.no-b.no});var tn={};g.t.forEach(function(t){tn[t.no]=t});g.tn=tn;g.p=g.p||[];g.hasP=g.p.some(function(p){return !blank(p.tk)||p.mvp})});
  var pr=D.r.filter(played);SEL=(pr[0]||{}).n;
  D.names=[];var seen={};pr.forEach(function(g){g.t.forEach(function(t){t.m.forEach(function(n){if(!seen[n]){seen[n]=1;D.names.push(n)}})})});
+ (D.tr||[]).forEach(function(x){if(x.n&&!seen[x.n]){seen[x.n]=1;D.names.push(x.n)}});
  D.names.sort(function(a,b){return a.localeCompare(b)});
  var KD={};pr.forEach(function(g){g.p.forEach(function(p){if(blank(p.tk))return;var pc=!blank(p.pc)?n0(p.pc):(n0(p.kd)>0?Math.round(n0(p.tk)/n0(p.kd)):p.k.filter(function(x){return !blank(x)}).length);var o=KD[p.n]=KD[p.n]||{k:0,pc:0};o.k+=n0(p.tk);o.pc+=pc})});
  (D.a||[]).forEach(function(a){var o=KD[a.n];if(o)a.kd=o.pc?Math.round(o.k/o.pc*100)/100:0});
@@ -365,7 +376,7 @@ function prep(){
 }
 function render(){
  document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v==VIEW)});
- if(!D)return;if(VIEW=='a')rAll();else if(VIEW=='h')rHall();else rRound();
+ if(!D)return;if(VIEW=='a')rAll();else if(VIEW=='h')rHall();else if(VIEW=='t')rTier();else rRound();
  stagger();countUp();
 }
 function memChips(m){return m.map(function(n){return '<span class="mem" data-p="'+esc(n)+'">'+esc(n)+'</span>'}).join('')}
@@ -414,6 +425,16 @@ function rAll(){
  h+='</tbody></table></div><div class="note">킬 · KD는 개인 기록을 적은 회차만 합산해요 · KD = 총 킬 ÷ 참여 라운드 수</div></div>';
  $('main').innerHTML=h;
 }
+var TORD=['1티어','1.5티어','2티어','3티어','4티어','미배정'];
+function tierOf(n){var t='';(D&&D.tr||[]).forEach(function(x){if(x.n==n)t=x.t});return t}
+function rTier(){
+ var T=(D.tr||[]).slice();
+ var h='<div class="card rise"><div class="ch"><h2>수자스 티어표</h2><span class="sub">총 '+T.length+'명 · 티어 안에서는 KD 높은 순</span></div>';
+ if(!T.length){$('main').innerHTML=h+'<div class="empty"><b>티어 정보가 아직 없어요</b></div></div>';return}
+ h+='<div class="tiers">'+TORD.map(function(t,i){var L=T.filter(function(x){return x.t==t}).sort(function(a,b){return (blank(b.kd)?-1:b.kd)-(blank(a.kd)?-1:a.kd)||a.n.localeCompare(b.n)});
+  return '<div class="tcol tc'+i+' rise"><div class="th"><b>'+t+'</b><span>'+L.length+'명</span></div><div class="tl">'+(L.length?L.map(function(x){return '<div class="tm2'+(HI==x.n?' me':'')+'" data-p="'+esc(x.n)+'"><span>'+esc(x.n)+'</span>'+(blank(x.kd)?'<em class="na">-</em>':'<em>'+fx(x.kd,2)+'</em>')+'</div>'}).join(''):'<div class="emp">없음</div>')+'</div></div>'}).join('')+'</div></div>';
+ $('main').innerHTML=h;
+}
 function rHall(){
  var pr=D.r.filter(played);
  var h='<div class="card rise"><div class="ch"><h2>명예의 전당</h2><span class="sub">역대 우승 팀</span></div>';
@@ -428,7 +449,7 @@ function openP(n){
  var A=null;(D.a||[]).forEach(function(a){if(a.n==n)A=a});
  var rows=[];D.r.filter(played).forEach(function(g){g.t.forEach(function(t){if(t.m.indexOf(n)>=0){var p=null;g.p.forEach(function(x){if(x.n==n)p=x});rows.push({g:g,t:t,p:p})}})});
  var av=(D.av||{})[n],ig='';rows.forEach(function(r){if(!ig&&r.p&&r.p.ig)ig=r.p.ig});
- var h='<div class="mh"><div class="av'+(av?' img':'')+'" style="'+(av?'background-image:url('+esc(av)+')':'')+'">'+(av?'':esc(n.charAt(0)))+'</div><div><div class="kick">PLAYER</div><h3>'+esc(n)+'</h3>'+(ig?'<div class="ig">'+esc(ig)+'</div>':'')+'</div><button class="x" id="mx">✕</button></div>';
+ var h='<div class="mh"><div class="av'+(av?' img':'')+'" style="'+(av?'background-image:url('+esc(av)+')':'')+'">'+(av?'':esc(n.charAt(0)))+'</div><div><div class="kick">PLAYER</div><h3>'+esc(n)+(tierOf(n)?'<span class="tbadge">'+esc(tierOf(n))+'</span>':'')+'</h3>'+(ig?'<div class="ig">'+esc(ig)+'</div>':'')+'</div><button class="x" id="mx">✕</button></div>';
  h+='<div class="mst"><div><b class="n">'+(A?A.c:rows.length)+'</b><span>참가</span></div><div><b class="n" style="color:var(--g1)">'+(A?A.w:0)+'</b><span>우승</span></div><div><b class="n">'+(A?fx(A.ar,1):'-')+'</b><span>평균 순위</span></div><div><b class="n">'+(A?fx(A.kd,2):'-')+'</b><span>KD</span></div></div>';
  if(rows.length)h+='<div class="tw"><table><thead><tr><th class="l">회차</th><th class="l">팀</th><th>순위</th><th>킬</th><th>KD</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td class="l"><b>제 '+r.g.n+'회</b>'+(r.p&&r.p.mvp?' <span class="star">★</span>':'')+'</td><td class="l">'+esc(r.t.nm)+'</td><td>'+rk(r.t.rk)+'</td><td class="num">'+(r.p?fx(r.p.tk):'-')+'</td><td class="num">'+(r.p?fx(r.p.kd,2):'-')+'</td></tr>'}).join('')+'</tbody></table></div>';
  else h+='<div class="empty">수자스 참가 기록이 없어요</div>';
