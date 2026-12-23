@@ -307,15 +307,31 @@ td.hi{color:#b07bff!important}
 .mst div{background:#faf8ff!important;border-color:#f0ebfb!important}
 .foot{color:var(--di)!important}
 .spin{background:conic-gradient(from 0deg,transparent,#b07bff,#ff9cc6)!important}
-.tiers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:0 20px 22px}
-@media(max-width:1000px){.tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tcol{border-radius:16px;overflow:hidden;background:#fff;border:1px solid #f0ebfb;box-shadow:0 8px 24px -14px rgba(120,80,200,.35)}
-.tcol .th{padding:12px 10px;text-align:center}.tcol .th b{display:block;font-size:16px;font-weight:800}.tcol .th span{font-size:12px;opacity:.75}
-.tcol .tl{padding:6px 0;max-height:none}.tcol .tm2{display:flex;justify-content:space-between;align-items:center;padding:7px 14px;font-size:13.5px;font-weight:700;color:var(--tx);cursor:pointer;transition:.15s}
-.tcol .tm2:hover{background:rgba(176,123,255,.08)}.tcol .tm2 em{font-style:normal;font-size:12px;color:#be123c;font-weight:700}.tcol .tm2 em.na{color:#b8b3c9;font-weight:500}.tcol .tm2.me{background:#fff4c2}
-.tc0 .th{background:#fbcfe8;color:#9d174d}.tc0 .tl{background:#fdf2f8}.tc1 .th{background:#fed7aa;color:#9a3412}.tc1 .tl{background:#fff7ed}.tc2 .th{background:#bbf7d0;color:#166534}.tc2 .tl{background:#f0fdf4}
-.tc3 .th{background:#bfdbfe;color:#1e40af}.tc3 .tl{background:#eff6ff}.tc4 .th{background:#ddd6fe;color:#5b21b6}.tc4 .tl{background:#f5f3ff}.tc5 .th{background:#e5e7eb;color:#374151}.tc5 .tl{background:#f9fafb}
-.tcol .emp{padding:14px;text-align:center;color:#b8b3c9;font-size:12px}
+.szt{--mut:#8b86a3;--dim:#a8a3bd;padding:4px 18px 22px}
+.szt .tsh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 6px 16px;flex-wrap:wrap}
+.szt .tsh h2{margin:0;font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--tc)}
+.szt .tsh .tsub{color:var(--mut);font-size:12px;margin-top:6px}
+.szt .tstat{display:flex;gap:18px}.szt .tstat div{text-align:right}.szt .tstat span{display:block;font-size:10.5px;color:var(--dim)}.szt .tstat b{font-size:18px;font-variant-numeric:tabular-nums}
+.szt .tboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:14px;align-items:start}
+@media (max-width:820px){.szt .tboard{grid-template-columns:1fr 1fr}}@media (max-width:520px){.szt .tboard{grid-template-columns:1fr}}
+.szt .tcol{border-radius:26px;padding:14px;background:rgba(255,255,255,.76);border:1px solid #fff;box-shadow:0 18px 40px -24px rgba(80,70,180,.45)}
+.szt .tch{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 10px}
+.szt .tch small{font-size:12px;color:var(--mut);font-weight:700}
+.szt .tbad{display:inline-flex;padding:6px 13px;border-radius:999px;color:#fff;font-size:13px;font-weight:900;background:var(--tc);box-shadow:0 8px 16px -8px var(--tc)}
+.szt .twr{border-radius:18px;padding:12px 14px;margin-bottom:10px;background:linear-gradient(135deg,#fff,#f6f3ff)}
+.szt .twr small{font-size:11px;color:var(--mut);font-weight:700}
+.szt .twr b{display:block;font-size:26px;font-weight:900;letter-spacing:-.04em}
+.szt .twr .fb{height:6px;border-radius:6px;background:#efeefa;margin-top:6px;overflow:hidden}
+.szt .twr .fb i{display:block;height:100%;background:var(--tc);border-radius:6px}
+.szt .twr em{display:block;font-style:normal;font-size:11px;color:var(--mut);margin-top:6px}
+.szt .ti{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:16px;margin-bottom:6px;background:#fff;box-shadow:0 6px 16px -12px rgba(80,70,180,.45);cursor:pointer;transition:transform .15s}
+.szt .ti:hover{transform:translateY(-1px)}.szt .ti.me{outline:2px solid #ffd76a}
+.szt .ti .tav{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12.5px;color:#fff;background:var(--tc);overflow:hidden}
+.szt .ti .tav img{width:100%;height:100%;object-fit:cover}
+.szt .ti .i{flex:1;min-width:0}.szt .ti .i b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.szt .ti .i small{display:block;font-size:11px;color:var(--mut)}
+.szt .ti .v{text-align:right;line-height:1.15}.szt .ti .v b{display:block;font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.szt .pw{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;margin-top:2px;background:#efeefa;color:var(--mut)}.szt .pw.hot{background:var(--tc);color:#fff}
+.szt .tno{display:flex;flex-wrap:wrap;gap:4px;padding:6px 2px 2px;font-size:11px;color:var(--mut)}.szt .tno em{font-style:normal;width:100%;font-weight:700}.szt .tno a{padding:3px 9px;border-radius:999px;background:#f5f3fe;cursor:pointer}
 .tbadge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;vertical-align:middle;background:#ede9fe;color:#5b21b6}
 </style>
 </head>
@@ -429,12 +445,18 @@ function rAll(){
 var TORD=['1티어','1.5티어','2티어','3티어','4티어','미배정'];
 function tierOf(n){var t='';(D&&D.tr||[]).forEach(function(x){if(x.n==n)t=x.t});return t}
 function rTier(){
- var T=(D.tr||[]).slice();
- var h='<div class="card rise"><div class="ch"><h2>수자스 티어표</h2><span class="sub">총 '+T.length+'명 · 티어 안에서는 KD 높은 순</span></div>';
- if(!T.length){$('main').innerHTML=h+'<div class="empty"><b>티어 정보가 아직 없어요</b></div></div>';return}
- h+='<div class="tiers">'+TORD.map(function(t,i){var L=T.filter(function(x){return x.t==t}).sort(function(a,b){return (blank(b.kd)?-1:b.kd)-(blank(a.kd)?-1:a.kd)||a.n.localeCompare(b.n)});
-  return '<div class="tcol tc'+i+' rise"><div class="th"><b>'+t+'</b><span>'+L.length+'명</span></div><div class="tl">'+(L.length?L.map(function(x){return '<div class="tm2'+(HI==x.n?' me':'')+'" data-p="'+esc(x.n)+'"><span>'+esc(x.n)+'</span>'+(blank(x.kd)?'<em class="na">-</em>':'<em>'+fx(x.kd,2)+'</em>')+'</div>'}).join(''):'<div class="emp">없음</div>')+'</div></div>'}).join('')+'</div></div>';
- $('main').innerHTML=h;
+ var T=(D.tr||[]).slice(),A={};(D.a||[]).forEach(function(x){A[x.n]=x});
+ var TCZ={'1티어':'#f472b6','1.5티어':'#fb923c','2티어':'#34d399','3티어':'#60a5fa','4티어':'#a78bfa','미배정':'#9ca3af'};
+ if(!T.length){$('main').innerHTML='<div class="card"><div class="empty"><b>티어 정보가 아직 없어요</b></div></div>';return}
+ var hasK=function(x){return !blank(x.kd)&&x.c>0},rp=T.filter(hasK),avg=rp.length?rp.reduce(function(s,x){return s+Number(x.kd)},0)/rp.length:0,mx=Math.max.apply(null,rp.map(function(x){return Number(x.kd)}).concat([1]));
+ var av=function(n){var u=(D.av||{})[n];return u?'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':esc(Array.from(n)[0]||'?')};
+ var h='<section class="card szt rise"><div class="tsh" style="--tc:#a878f0"><div><h2>수자스 티어표</h2><div class="tsub">'+T.length+'명 · 기록 있는 멤버 '+rp.length+'명 · 티어 안에서는 KD 높은 순</div></div><div class="tstat"><div><span>전체 평균 KD</span><b>'+(rp.length?fx(avg,2):'-')+'</b></div><div><span>진행 회차</span><b>'+D.r.filter(played).length+'</b></div></div></div><div class="tboard">';
+ h+=TORD.map(function(t){var L=T.filter(function(x){return x.t==t}),c=TCZ[t]||'#9ca3af';if(!L.length&&t=='미배정')return '';
+  var R=L.filter(hasK).sort(function(a,b){return Number(b.kd)-Number(a.kd)||a.n.localeCompare(b.n)}),N=L.filter(function(x){return !hasK(x)}),ak=R.length?R.reduce(function(s,x){return s+Number(x.kd)},0)/R.length:0;
+  return '<div class="tcol" style="--tc:'+c+'"><div class="tch"><b class="tbad">'+esc(t)+'</b><small>'+L.length+'명</small></div><div class="twr"><small>티어 평균 KD</small><b>'+(R.length?fx(ak,2):'-')+'</b><div class="fb"><i style="width:'+Math.round(ak/mx*100)+'%"></i></div><em>기록 있는 멤버 '+R.length+'명</em></div><div class="tis">'+
+   R.map(function(x){var a=A[x.n]||{};return '<div class="ti'+(HI==x.n?' me':'')+'" data-p="'+esc(x.n)+'"><div class="tav">'+av(x.n)+'</div><div class="i"><b>'+esc(x.n)+'</b><small>'+(a.c||x.c||0)+'회 참가 · '+(blank(a.k)?0:a.k)+'킬</small></div><div class="v"><b>'+fx(x.kd,2)+'</b><span class="pw'+((a.w||0)>0?' hot':'')+'">'+((a.w||0)>0?'우승 '+a.w:'TOP3 '+(a.t3||0))+'</span></div></div>'}).join('')+'</div>'+
+   (N.length?'<div class="tno"><em>기록 없음 '+N.length+'명</em>'+N.map(function(x){return '<a data-p="'+esc(x.n)+'">'+esc(x.n)+'</a>'}).join('')+'</div>':'')+'</div>'}).join('');
+ $('main').innerHTML=h+'</div></section>';
 }
 function rHall(){
  var pr=D.r.filter(played);
