@@ -367,11 +367,12 @@ function prep(){
  D.r.forEach(function(g){g.t=(g.t||[]).slice().sort(function(a,b){return (a.rk||99)-(b.rk||99)||a.no-b.no});var tn={};g.t.forEach(function(t){tn[t.no]=t});g.tn=tn;g.p=g.p||[];g.hasP=g.p.some(function(p){return !blank(p.tk)||p.mvp})});
  var pr=D.r.filter(played);SEL=(pr[0]||{}).n;
  D.names=[];var seen={};pr.forEach(function(g){g.t.forEach(function(t){t.m.forEach(function(n){if(!seen[n]){seen[n]=1;D.names.push(n)}})})});
- (D.tr||[]).forEach(function(x){if(x.n&&!seen[x.n]){seen[x.n]=1;D.names.push(x.n)}});
  D.names.sort(function(a,b){return a.localeCompare(b)});
  var KD={};pr.forEach(function(g){g.p.forEach(function(p){if(blank(p.tk))return;var pc=!blank(p.pc)?n0(p.pc):(n0(p.kd)>0?Math.round(n0(p.tk)/n0(p.kd)):p.k.filter(function(x){return !blank(x)}).length);var o=KD[p.n]=KD[p.n]||{k:0,pc:0};o.k+=n0(p.tk);o.pc+=pc})});
  (D.a||[]).forEach(function(a){var o=KD[a.n];if(o)a.kd=o.pc?Math.round(o.k/o.pc*100)/100:0});
  $('kpis').innerHTML='<div>'+cnt(pr.length)+'<span>진행 회차</span></div><div>'+cnt(D.names.length)+'<span>참가 멤버</span></div><div>'+cnt(pr.reduce(function(s,g){return s+g.t.length},0))+'<span>출전 팀</span></div>';
+ (D.tr||[]).forEach(function(x){if(x.n&&!seen[x.n]){seen[x.n]=1;D.names.push(x.n)}});
+ D.names.sort(function(a,b){return a.localeCompare(b)});
  $('foot').textContent='희희낙락 수자스 내전'+(D.at?' · '+D.at+' 기준':'');
 }
 function render(){
