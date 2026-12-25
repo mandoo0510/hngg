@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>희희낙락 이벤트 · OB VS YB</title>
-<meta name="description" content="희희낙락 이벤트 · OB VS YB 내전 회차별 순위와 개인 기록">
+<title>희희낙락 이벤트</title>
+<meta name="description" content="희희낙락 이벤트 내전 회차별 순위와 개인 기록">
 <meta name="theme-color" content="#070818">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,14 +39,17 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);font-weight:700}
 .kick i{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 12px #ef4444}
 .hero h1{margin:10px 0 6px;font-size:clamp(28px,5vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1.15}
-.hero h1 .ob{color:#fb7185}.hero h1 .yb{color:#60a5fa}.hero h1 .vs{font-family:Sora;font-size:.55em;color:var(--mu);margin:0 .3em;vertical-align:middle}
+.hero h1 .gt2{background:linear-gradient(90deg,#fbbf24,#f472b6 55%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 4px}.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--p1);color:var(--mu);font-weight:700;font-size:13px}.chip.on{background:linear-gradient(135deg,#f59e0b,#a855f7);color:#fff;border-color:transparent}.chip i{font-style:normal;opacity:.7;margin-left:4px;font-family:Sora;font-size:11px}
+.c0 b,.c0{color:#fb7185}.c1 b,.c1{color:#60a5fa}.c2 b,.c2{color:#34d399}.c3 b,.c3{color:#fbbf24}
+.rank1{padding:16px 22px 22px}.rank1 .tm{margin-bottom:8px}
 .hero p{margin:0;color:var(--mu)}
 .tot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:26px auto 8px;max-width:640px}
 .side{border-radius:22px;padding:18px;text-align:center;border:1px solid var(--ln);background:var(--p1)}
 .side.o{background:linear-gradient(160deg,rgba(244,63,94,.22),rgba(244,63,94,.04));border-color:rgba(251,113,133,.35)}
 .side.y{background:linear-gradient(160deg,rgba(59,130,246,.22),rgba(59,130,246,.04));border-color:rgba(96,165,250,.35)}
 .side b{display:block;font-size:40px;line-height:1.1}.side span{font-size:12px;color:var(--mu);letter-spacing:.1em}
-.side.o b{color:#fda4af}.side.y b{color:#93c5fd}
+.side b{color:#e9d5ff}
 .mid{font-family:Sora;font-weight:800;color:var(--di);font-size:14px}
 .game{margin:22px 0;border:1px solid var(--ln);border-radius:26px;background:var(--p1);overflow:hidden;animation:rise .5s both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -82,34 +85,45 @@ button{cursor:pointer;border:0;background:none;padding:0}
 <div class="wrap">
  <section class="hero">
   <div class="kick"><i></i>Heehee Event</div>
-  <h1>🎅 산타를 지켜라! <span class="ob">OB</span><span class="vs">VS</span><span class="yb">YB</span></h1>
-  <p>나이순 절반으로 나눈 OB와 YB의 팀 점수 합계 대결 · 이벤트 기록 (KD·티어 미반영)</p>
+  <h1>🎉 희희낙락 <span class="gt2">이벤트</span></h1>
+  <p>특별 이벤트 경기 기록 · KD·티어에는 반영되지 않아요</p>
   <div class="tot" id="tot"></div>
+  <div class="chips" id="chips"></div>
  </section>
  <div id="main"><div class="load"><div class="spin"></div>기록을 불러오는 중…</div></div>
  <div class="foot" id="foot"></div>
 </div>
 <script>
 var API='https://script.google.com/macros/s/AKfycbwrJ8yD51AmMaENSHgB8lzBy2Ael2U4-fsPuzwuG9Y9v5kaxlaOTue257RoxSlQ_L3v/exec';
+var D=null,EV='';
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function dfmt(s){var m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})\s*(\d{1,2}:\d{2})?/);if(!m)return esc(s);var dt=new Date(+m[1],m[2]-1,+m[3]);return m[1]+'. '+(+m[2])+'. '+(+m[3])+' ('+'일월화수목금토'[dt.getDay()]+')'+(m[4]?' '+m[4]:'')}
 function rkc(r){return '<span class="rk'+(r>=1&&r<=3?' k'+r:'')+'">'+(r||'-')+'</span>'}
-function team(t){var nm=(t.m[0]&&t.m[0].n)?t.m[0].n+'팀':t.no+'팀';
- return '<div class="tm"><div class="hd">'+rkc(t.r)+'<span class="nm">'+esc(nm)+'</span><span class="pt n">'+t.p+'<small>점 · '+t.k+'킬</small></span></div><div class="mems">'+
- t.m.map(function(p){return '<span class="mem'+(p.s?' s':'')+'">'+(p.s?'🎅 ':'')+esc(p.n)+'<em>'+(p.k||0)+'</em></span>'}).join('')+'</div></div>'}
-function game(g,i){var ob=g.t.filter(function(t){return t.sd=='OB'}).sort(function(a,b){return a.r-b.r}),yb=g.t.filter(function(t){return t.sd=='YB'}).sort(function(a,b){return a.r-b.r});
- var w=g.ob==g.yb?'d':g.ob>g.yb?'o':'y',tot=Math.abs(g.ob)+Math.abs(g.yb),pct=tot?Math.max(4,Math.min(96,Math.round((Math.max(g.ob,0))/(Math.max(g.ob,0)+Math.max(g.yb,0)||1)*100))):50;
- return '<article class="game" style="animation-delay:'+(i*70)+'ms"><div class="gh"><div><div class="t">'+esc(g.ev||'산타를 지켜라! OB VS YB')+'</div><div class="d">'+dfmt(g.at)+' · '+g.t.length+'팀</div></div><span class="win '+w+'">'+(w=='d'?'🤝 무승부':w=='o'?'🏆 OB 승리':'🏆 YB 승리')+' · '+Math.abs(g.ob-g.yb)+'점 차</span></div>'+
- '<div class="sb"><div class="sc o'+(w=='y'?' lose':'')+'"><b class="n">'+g.ob+'</b><small>OB · '+ob.length+'팀</small></div><div class="mid">VS</div><div class="sc y'+(w=='o'?' lose':'')+'"><b class="n">'+g.yb+'</b><small>YB · '+yb.length+'팀</small></div></div>'+
- '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
- '<div class="cols"><div><div class="ch o"><span>🟥 OB</span><span>'+g.ob+'점</span></div>'+ob.map(team).join('')+'</div><div><div class="ch y"><span>🟦 YB</span><span>'+g.yb+'점</span></div>'+yb.map(team).join('')+'</div></div></article>'}
-function render(d){var g=d.g||[];var ow=g.filter(function(x){return x.ob>x.yb}).length,yw=g.filter(function(x){return x.yb>x.ob}).length;
- $('tot').innerHTML='<div class="side o"><b class="n">'+ow+'</b><span>OB 승</span></div><div class="mid">'+g.length+'경기</div><div class="side y"><b class="n">'+yw+'</b><span>YB 승</span></div>';
- $('main').innerHTML=g.length?g.map(game).join(''):'<div class="empty"><b>아직 기록된 경기가 없어요</b>점수판에서 “📥 희낙.GG 기록”을 체크하면 여기에 표시돼요</div>';
- $('foot').textContent='희희낙락 이벤트 · 🎅 = 산타 · 이름 옆 숫자 = 킬'+(d.at?' · '+d.at+' 기준':'')}
+function team(t,mk,ss){var nm=(t.m[0]&&t.m[0].n)?t.m[0].n+'팀':t.no+'팀';
+ return '<div class="tm"><div class="hd">'+rkc(t.r)+'<span class="nm">'+esc(nm)+'</span>'+(ss&&t.sd?'<span class="mem" style="padding:1px 8px">'+esc(t.sd)+'</span>':'')+'<span class="pt n">'+t.p+'<small>점 · '+t.k+'킬</small></span></div><div class="mems">'+
+ t.m.map(function(p){return '<span class="mem'+(p.s?' s':'')+'">'+(p.s&&mk?esc(mk)+' ':'')+esc(p.n)+'<em>'+(p.k||0)+'</em></span>'}).join('')+'</div></div>'}
+function sides(g){var o=[],seen={};g.t.slice().sort(function(a,b){return a.no-b.no}).forEach(function(t){if(t.sd&&!seen[t.sd]){seen[t.sd]=1;o.push(t.sd)}});
+ if(o.indexOf('OB')>=0&&o.indexOf('YB')>=0)o=['OB','YB'].concat(o.filter(function(x){return x!='OB'&&x!='YB'}));
+ return o.map(function(n,i){var ts=g.t.filter(function(t){return t.sd==n}).sort(function(a,b){return a.r-b.r});return {n:n,c:i%4,t:ts,p:ts.reduce(function(s,t){return s+t.p},0)}})}
+function game(g,i){var S=sides(g),hd='',bd='';
+ if(S.length>=2){var mx=Math.max.apply(null,S.map(function(x){return x.p})),top=S.filter(function(x){return x.p==mx}),win=top.length>1?null:top[0];
+  var sorted=S.slice().sort(function(a,b){return b.p-a.p}),gap=sorted[0].p-sorted[1].p;
+  hd='<span class="win '+(win?'o':'d')+'">'+(win?'🏆 '+esc(win.n)+' 승리 · '+gap+'점 차':'🤝 무승부')+'</span>';
+  bd='<div class="sb" style="grid-template-columns:repeat('+S.length+',1fr)">'+S.map(function(x){return '<div class="sc c'+x.c+(win&&x!==win?' lose':'')+'"><b class="n">'+x.p+'</b><small>'+esc(x.n)+' · '+x.t.length+'팀</small></div>'}).join('')+'</div>';
+  if(S.length==2){var a=Math.max(S[0].p,0),b=Math.max(S[1].p,0),pc=(a+b)?Math.max(4,Math.min(96,Math.round(a/(a+b)*100))):50;bd+='<div class="bar"><i style="width:'+pc+'%"></i></div>'}
+  bd+='<div class="cols" style="grid-template-columns:repeat('+Math.min(S.length,2)+',1fr)">'+S.map(function(x){return '<div><div class="ch c'+x.c+'"><span>'+esc(x.n)+'</span><span>'+x.p+'점</span></div>'+x.t.map(function(t){return team(t,g.mk)}).join('')+'</div>'}).join('')+'</div>';
+ } else {var ts=g.t.slice().sort(function(a,b){return a.r-b.r}),w=ts[0];hd=w?'<span class="win o">🏆 '+esc((w.m[0]||{}).n||w.no)+'팀 우승</span>':'';bd='<div class="rank1">'+ts.map(function(t){return team(t,g.mk,1)}).join('')+'</div>'}
+ return '<article class="game" style="animation-delay:'+(i*70)+'ms"><div class="gh"><div><div class="t">'+esc(g.ev)+'</div><div class="d">'+dfmt(g.at)+' · '+g.t.length+'팀'+(g.mk?' · '+esc(g.mk)+' = '+esc(g.mkn||'지정'):'')+'</div></div>'+hd+'</div>'+bd+'</article>'}
+function render(){var all=D.g||[],evs={};all.forEach(function(g){evs[g.ev]=(evs[g.ev]||0)+1});var names=Object.keys(evs);if(EV&&!evs[EV])EV='';
+ var g=EV?all.filter(function(x){return x.ev==EV}):all;
+ $('tot').innerHTML='<div class="side"><b class="n">'+names.length+'</b><span>이벤트</span></div><div class="mid">·</div><div class="side"><b class="n">'+all.length+'</b><span>경기</span></div>';
+ $('chips').innerHTML=names.length>1?'<button class="chip'+(EV?'':' on')+'" data-ev="">전체<i>'+all.length+'</i></button>'+names.map(function(n){return '<button class="chip'+(EV==n?' on':'')+'" data-ev="'+esc(n)+'">'+esc(n)+'<i>'+evs[n]+'</i></button>'}).join(''):'';
+ $('main').innerHTML=g.length?g.map(game).join(''):'<div class="empty"><b>아직 기록된 이벤트가 없어요</b>이벤트 점수판에서 “📥 희낙.GG 기록”을 체크하면 여기에 표시돼요</div>';
+ $('foot').textContent='희희낙락 이벤트 · 이름 옆 숫자 = 킬'+(D.at?' · '+D.at+' 기준':'')}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-ev]');if(c){EV=c.dataset.ev;render();window.scrollTo({top:0,behavior:'smooth'})}});
 function load(){var cb='__ev'+Date.now(),sc=document.createElement('script'),done=false;
- var fin=function(d){if(done)return;done=true;try{delete window[cb]}catch(e){}sc.remove();if(!d||d.error){$('main').innerHTML='<div class="empty"><b>기록을 불러오지 못했어요</b>잠시 후 새로고침 해주세요</div>';return}render(d)};
+ var fin=function(d){if(done)return;done=true;try{delete window[cb]}catch(e){}sc.remove();if(!d||d.error){$('main').innerHTML='<div class="empty"><b>기록을 불러오지 못했어요</b>잠시 후 새로고침 해주세요</div>';return}D=d;render()};
  window[cb]=fin;sc.onerror=function(){fin(null)};setTimeout(function(){fin(null)},25000);
  if(window.EV_MOCK){fin(window.EV_MOCK);return}
  sc.src=API+'?v=ev&callback='+cb+'&_='+Date.now();document.head.appendChild(sc)}
