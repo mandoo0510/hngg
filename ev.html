@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>희희낙락 이벤트 · OB VS YB</title>
+<meta name="description" content="희희낙락 이벤트 · OB VS YB 내전 회차별 순위와 개인 기록">
+<meta name="theme-color" content="#070818">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#070818;--p1:rgba(255,255,255,.045);--p2:rgba(255,255,255,.07);
+ --ln:rgba(160,170,255,.12);--ln2:rgba(170,160,255,.24);
+ --tx:#eef0ff;--mu:#9aa0c8;--di:#5e6390;
+ --b1:#4f8bff;--b2:#6a5cff;--v1:#a35bff;--pk:#d16bff;
+ --gr:linear-gradient(135deg,#4f8bff 0%,#6a5cff 50%,#b35bff 100%);
+ --gr2:linear-gradient(90deg,#7fb0ff,#a990ff 55%,#e0a3ff);
+ --g1:#b9a6ff;--me:#8fb4ff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Pretendard Variable',Pretendard,-apple-system,system-ui,sans-serif;font-size:14px;line-height:1.55;letter-spacing:-.01em;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+ background:radial-gradient(40% 35% at 15% 10%,rgba(79,139,255,.35),transparent 70%),radial-gradient(38% 32% at 88% 6%,rgba(163,91,255,.32),transparent 70%),radial-gradient(45% 40% at 60% 95%,rgba(106,92,255,.22),transparent 70%);filter:blur(10px);animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(2%,3%,0) scale(1.05)}}
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%);mask-image:linear-gradient(180deg,#000,transparent 60%)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.n{font-family:'Sora','Pretendard Variable',sans-serif;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px 96px}
+.gt{background:var(--gr2);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+
+.wrap{max-width:1100px}
+.hero{padding:44px 0 18px;text-align:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);font-weight:700}
+.kick i{width:8px;height:8px;border-radius:50%;background:#ef4444;box-shadow:0 0 12px #ef4444}
+.hero h1{margin:10px 0 6px;font-size:clamp(28px,5vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1.15}
+.hero h1 .ob{color:#fb7185}.hero h1 .yb{color:#60a5fa}.hero h1 .vs{font-family:Sora;font-size:.55em;color:var(--mu);margin:0 .3em;vertical-align:middle}
+.hero p{margin:0;color:var(--mu)}
+.tot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:26px auto 8px;max-width:640px}
+.side{border-radius:22px;padding:18px;text-align:center;border:1px solid var(--ln);background:var(--p1)}
+.side.o{background:linear-gradient(160deg,rgba(244,63,94,.22),rgba(244,63,94,.04));border-color:rgba(251,113,133,.35)}
+.side.y{background:linear-gradient(160deg,rgba(59,130,246,.22),rgba(59,130,246,.04));border-color:rgba(96,165,250,.35)}
+.side b{display:block;font-size:40px;line-height:1.1}.side span{font-size:12px;color:var(--mu);letter-spacing:.1em}
+.side.o b{color:#fda4af}.side.y b{color:#93c5fd}
+.mid{font-family:Sora;font-weight:800;color:var(--di);font-size:14px}
+.game{margin:22px 0;border:1px solid var(--ln);border-radius:26px;background:var(--p1);overflow:hidden;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.gh .t{font-weight:800;font-size:15px}.gh .d{color:var(--mu);font-size:12px}
+.win{font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.win.o{background:rgba(244,63,94,.18);color:#fda4af}.win.y{background:rgba(59,130,246,.18);color:#93c5fd}.win.d{background:var(--p2);color:var(--mu)}
+.sb{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 22px 6px;gap:10px}
+.sc{text-align:center}.sc b{font-size:46px;display:block;line-height:1}.sc small{color:var(--mu);font-size:12px}
+.sc.o b{color:#fb7185}.sc.y b{color:#60a5fa}.sc.lose b{opacity:.45}
+.bar{height:8px;border-radius:99px;background:rgba(96,165,250,.35);margin:10px 22px 4px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f43f5e,#fb7185)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 22px 22px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.sc b{font-size:34px}.side b{font-size:30px}}
+.ch{font-weight:800;font-size:13px;margin:0 0 8px;display:flex;justify-content:space-between}
+.ch.o{color:#fda4af}.ch.y{color:#93c5fd}
+.tm{border:1px solid var(--ln);border-radius:16px;padding:10px 12px;margin-bottom:8px;background:rgba(255,255,255,.025)}
+.tm .hd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rk{min-width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:12px;background:var(--p2);color:var(--mu)}
+.rk.k1{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3b2600}.rk.k2{background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#1f2937}.rk.k3{background:linear-gradient(135deg,#fdba74,#c2410c);color:#2a1100}
+.tm .nm{font-weight:800}.tm .pt{margin-left:auto;font-family:Sora;font-weight:800;font-size:16px}.tm .pt small{font-size:11px;color:var(--mu);margin-left:4px;font-weight:600}
+.mems{display:flex;flex-wrap:wrap;gap:6px}
+.mem{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--p2);border:1px solid var(--ln)}
+.mem.s{background:rgba(239,68,68,.16);border-color:rgba(248,113,113,.45);color:#fecaca;font-weight:700}
+.mem em{font-style:normal;color:var(--mu);margin-left:4px;font-family:Sora;font-size:11px}
+.empty{text-align:center;color:var(--mu);padding:60px 20px}.empty b{display:block;color:var(--tx);font-size:16px;margin-bottom:6px}
+.load{text-align:center;color:var(--mu);padding:60px}.spin{width:28px;height:28px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--ln2);border-top-color:#fb7185;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.foot{text-align:center;color:var(--di);font-size:12px;margin-top:30px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 70% 60%,rgba(255,255,255,.4),transparent),radial-gradient(2px 2px at 40% 80%,rgba(255,255,255,.35),transparent),radial-gradient(1.5px 1.5px at 85% 15%,rgba(255,255,255,.45),transparent);background-size:300px 300px;animation:sn 20s linear infinite}@keyframes sn{to{background-position:0 300px}}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<div class="wrap">
+ <section class="hero">
+  <div class="kick"><i></i>Heehee Event</div>
+  <h1>🎅 산타를 지켜라! <span class="ob">OB</span><span class="vs">VS</span><span class="yb">YB</span></h1>
+  <p>나이순 절반으로 나눈 OB와 YB의 팀 점수 합계 대결 · 이벤트 기록 (KD·티어 미반영)</p>
+  <div class="tot" id="tot"></div>
+ </section>
+ <div id="main"><div class="load"><div class="spin"></div>기록을 불러오는 중…</div></div>
+ <div class="foot" id="foot"></div>
+</div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbwrJ8yD51AmMaENSHgB8lzBy2Ael2U4-fsPuzwuG9Y9v5kaxlaOTue257RoxSlQ_L3v/exec';
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function dfmt(s){var m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})\s*(\d{1,2}:\d{2})?/);if(!m)return esc(s);var dt=new Date(+m[1],m[2]-1,+m[3]);return m[1]+'. '+(+m[2])+'. '+(+m[3])+' ('+'일월화수목금토'[dt.getDay()]+')'+(m[4]?' '+m[4]:'')}
+function rkc(r){return '<span class="rk'+(r>=1&&r<=3?' k'+r:'')+'">'+(r||'-')+'</span>'}
+function team(t){var nm=(t.m[0]&&t.m[0].n)?t.m[0].n+'팀':t.no+'팀';
+ return '<div class="tm"><div class="hd">'+rkc(t.r)+'<span class="nm">'+esc(nm)+'</span><span class="pt n">'+t.p+'<small>점 · '+t.k+'킬</small></span></div><div class="mems">'+
+ t.m.map(function(p){return '<span class="mem'+(p.s?' s':'')+'">'+(p.s?'🎅 ':'')+esc(p.n)+'<em>'+(p.k||0)+'</em></span>'}).join('')+'</div></div>'}
+function game(g,i){var ob=g.t.filter(function(t){return t.sd=='OB'}).sort(function(a,b){return a.r-b.r}),yb=g.t.filter(function(t){return t.sd=='YB'}).sort(function(a,b){return a.r-b.r});
+ var w=g.ob==g.yb?'d':g.ob>g.yb?'o':'y',tot=Math.abs(g.ob)+Math.abs(g.yb),pct=tot?Math.max(4,Math.min(96,Math.round((Math.max(g.ob,0))/(Math.max(g.ob,0)+Math.max(g.yb,0)||1)*100))):50;
+ return '<article class="game" style="animation-delay:'+(i*70)+'ms"><div class="gh"><div><div class="t">'+esc(g.ev||'산타를 지켜라! OB VS YB')+'</div><div class="d">'+dfmt(g.at)+' · '+g.t.length+'팀</div></div><span class="win '+w+'">'+(w=='d'?'🤝 무승부':w=='o'?'🏆 OB 승리':'🏆 YB 승리')+' · '+Math.abs(g.ob-g.yb)+'점 차</span></div>'+
+ '<div class="sb"><div class="sc o'+(w=='y'?' lose':'')+'"><b class="n">'+g.ob+'</b><small>OB · '+ob.length+'팀</small></div><div class="mid">VS</div><div class="sc y'+(w=='o'?' lose':'')+'"><b class="n">'+g.yb+'</b><small>YB · '+yb.length+'팀</small></div></div>'+
+ '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+ '<div class="cols"><div><div class="ch o"><span>🟥 OB</span><span>'+g.ob+'점</span></div>'+ob.map(team).join('')+'</div><div><div class="ch y"><span>🟦 YB</span><span>'+g.yb+'점</span></div>'+yb.map(team).join('')+'</div></div></article>'}
+function render(d){var g=d.g||[];var ow=g.filter(function(x){return x.ob>x.yb}).length,yw=g.filter(function(x){return x.yb>x.ob}).length;
+ $('tot').innerHTML='<div class="side o"><b class="n">'+ow+'</b><span>OB 승</span></div><div class="mid">'+g.length+'경기</div><div class="side y"><b class="n">'+yw+'</b><span>YB 승</span></div>';
+ $('main').innerHTML=g.length?g.map(game).join(''):'<div class="empty"><b>아직 기록된 경기가 없어요</b>점수판에서 “📥 희낙.GG 기록”을 체크하면 여기에 표시돼요</div>';
+ $('foot').textContent='희희낙락 이벤트 · 🎅 = 산타 · 이름 옆 숫자 = 킬'+(d.at?' · '+d.at+' 기준':'')}
+function load(){var cb='__ev'+Date.now(),sc=document.createElement('script'),done=false;
+ var fin=function(d){if(done)return;done=true;try{delete window[cb]}catch(e){}sc.remove();if(!d||d.error){$('main').innerHTML='<div class="empty"><b>기록을 불러오지 못했어요</b>잠시 후 새로고침 해주세요</div>';return}render(d)};
+ window[cb]=fin;sc.onerror=function(){fin(null)};setTimeout(function(){fin(null)},25000);
+ if(window.EV_MOCK){fin(window.EV_MOCK);return}
+ sc.src=API+'?v=ev&callback='+cb+'&_='+Date.now();document.head.appendChild(sc)}
+load();
+</script>
+</body>
+</html>
